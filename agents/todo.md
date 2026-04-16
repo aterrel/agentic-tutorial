@@ -14,7 +14,7 @@
 - [ ] [Prod-Mgr] REQ-0004: Speaker notes quality expansion
 
 ### Tech Lead
-- [!] [Tech-Lead] Sprint 3 code review (blocked — triggers at sprint end)
+- [x] [Tech-Lead] Sprint 3 code review — Approved (2026-04-16)
 
 ---
 
