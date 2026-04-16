@@ -64,6 +64,14 @@ claude "Read task.md and execute it."
 
 Then watch. Don't intervene unless Claude gets stuck.
 
+> **Working directory note**: `test_checklist.py` imports `checklist_parser` by bare name,
+> so `pytest` must run from the `starter-code/` directory to find the module. If you run
+> tests manually, use:
+> ```bash
+> cd starter-code && python -m pytest -v
+> ```
+> Claude handles this automatically when invoked from `examples/03-single-agent/`.
+
 **What to observe:**
 - Claude reads `task.md` (uses Read tool)
 - Claude reads the starter code (uses Read tool)

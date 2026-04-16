@@ -3,14 +3,14 @@
 ## Sprint 2 — Polish + Browser Validation (2026-04-15 → 2026-04-29)
 
 ### Product Manager
-- [ ] [Prod-Mgr] Create REQ-0003: Appendix Content (Tools, Skills, Harnesses, MCPs)
+- [x] [Prod-Mgr] Create REQ-0003: Appendix Content (Tools, Skills, Harnesses, MCPs)
 
 ### Software Architect
 - (No Sprint 2 arch tasks identified — ARCH-001 covers static site fully)
 
 ### Programmer
-- [ ] [Prog] Clean up README.md — remove starter-template boilerplate (S2-01)
-- [ ] [Prog] Add pytest working-directory note to examples/03-single-agent/README.md (S2-03)
+- [x] [Prog] Clean up README.md — remove starter-template boilerplate (S2-01)
+- [x] [Prog] Add pytest working-directory note to examples/03-single-agent/README.md (S2-03)
 
 ### QA Agent
 - [ ] [QA] Manual browser validation — all 61 slides, AC-1 and AC-6 from REQ-0001 (S2-04)
