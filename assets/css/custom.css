@@ -79,6 +79,10 @@
   text-align: left;
 }
 
+.two-col.compact {
+  gap: 1em;
+}
+
 .two-col > div {
   flex: 1;
   background: rgba(255,255,255,0.05);

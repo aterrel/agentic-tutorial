@@ -60,7 +60,7 @@
   <section>
     <h2>The Legacy Code Reality</h2>
     <p style="font-size:0.7em;color:#aaa;margin-bottom:0.2em;">Key insights from Michael Feathers, <em>Working Effectively with Legacy Code</em></p>
-    <div class="two-col" style="gap:1em;">
+    <div class="two-col compact">
       <div style="padding:0.6em 0.8em;">
         <p style="margin:0 0 0.2em;font-size:0.8em;"><strong>The definition</strong></p>
         <blockquote style="font-size:0.68em;margin:0.2em 0;">"To me, legacy code is simply code without tests."</blockquote>
@@ -102,7 +102,7 @@
   <section>
     <h2>What Is Claude Code?</h2>
     <p style="font-size:0.75em;color:#aaa;margin-bottom:0.5em;">A CLI agent that applies an LLM to your codebase using a structured tool layer</p>
-    <div class="two-col" style="gap:1em;">
+    <div class="two-col compact">
       <div style="padding:0.7em 0.9em;">
         <p style="margin:0 0 0.3em;font-size:0.82em;"><strong>The model layer</strong></p>
         <ul style="font-size:0.72em;margin:0;">
@@ -832,17 +832,22 @@ cat README.md</code></pre>
   <section>
     <h3>AI Models &amp; Agents</h3>
     <table class="tool-table">
-      <tr><th>Tool</th><th>Role</th></tr>
-      <tr><td><strong>Claude Code</strong></td><td>Agentic coding — primary orchestrator and implementer</td></tr>
-      <tr><td><strong>Gemini / Antigravity</strong></td><td>Google's multimodal and agentic coding alternatives</td></tr>
-      <tr><td><strong>Codex / ChatGPT</strong></td><td>OpenAI alternatives; ChatGPT Voice useful for dictation</td></tr>
-      <tr><td><strong>Manus</strong></td><td>General-purpose research automation agent</td></tr>
-      <tr><td><strong>Taskmaster</strong></td><td>AI-driven project management and task decomposition</td></tr>
-      <tr><td><strong>SuperWhisper</strong></td><td>Voice-to-text — narrate prompts instead of typing</td></tr>
+      <thead>
+        <tr><th>Tool</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Claude Code</strong></td><td>Agentic coding — primary orchestrator and implementer</td></tr>
+        <tr><td><strong>Gemini / Jules</strong></td><td>Google's multimodal model and agentic coding assistant</td></tr>
+        <tr><td><strong>Codex / ChatGPT</strong></td><td>OpenAI alternatives; ChatGPT Voice useful for dictation</td></tr>
+        <tr><td><strong>Manus</strong></td><td>General-purpose research automation agent</td></tr>
+        <tr><td><strong>Taskmaster</strong></td><td>AI-driven project management and task decomposition</td></tr>
+        <tr><td><strong>SuperWhisper</strong></td><td>Voice-to-text — narrate prompts instead of typing</td></tr>
+      </tbody>
     </table>
     <aside class="notes">
       Claude Code is the primary orchestrator in this tutorial's workflow.
-      Gemini Antigravity (from DeepMind) is a competitor worth watching.
+      Jules (from Google) is a competitor worth watching — it works asynchronously
+      on GitHub issues, similar to how this tutorial uses agent sub-tasks.
       SuperWhisper is underrated — narrating a prompt while walking often produces
       better context than typing. Voice is a natural fit for multi-agent tasking.
     </aside>
@@ -851,12 +856,16 @@ cat README.md</code></pre>
   <section>
     <h3>Development Environment</h3>
     <table class="tool-table">
-      <tr><th>Tool</th><th>Role</th></tr>
-      <tr><td><strong>Ghost TTY</strong></td><td>GPU-accelerated terminal — fast rendering for long agent outputs</td></tr>
-      <tr><td><strong>TMUX</strong></td><td>Terminal multiplexer — run multiple Claude sessions side-by-side</td></tr>
-      <tr><td><strong>Docker / Compose</strong></td><td>Containerise agent environments for reproducibility</td></tr>
-      <tr><td><strong>Rectangle</strong></td><td>Window manager — arrange terminal + browser + editor quickly</td></tr>
-      <tr><td><strong>Finicky</strong></td><td>Route URLs to specific browsers (useful for preview vs. auth)</td></tr>
+      <thead>
+        <tr><th>Tool</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Ghost TTY</strong></td><td>GPU-accelerated terminal — fast rendering for long agent outputs</td></tr>
+        <tr><td><strong>TMUX</strong></td><td>Terminal multiplexer — run multiple Claude sessions side-by-side</td></tr>
+        <tr><td><strong>Docker / Compose</strong></td><td>Containerise agent environments for reproducibility</td></tr>
+        <tr><td><strong>Rectangle</strong></td><td>Window manager — arrange terminal + browser + editor quickly</td></tr>
+        <tr><td><strong>Finicky</strong></td><td>Route URLs to specific browsers (useful for preview vs. auth)</td></tr>
+      </tbody>
     </table>
     <p class="fragment callout">TMUX + git worktrees = the natural habitat for Stage 5 parallel agents.</p>
     <aside class="notes">
@@ -901,11 +910,15 @@ cat README.md</code></pre>
   <section>
     <h3>Security &amp; DevOps</h3>
     <table class="tool-table">
-      <tr><th>Tool</th><th>Role</th></tr>
-      <tr><td><strong>1Password / Bitwarden</strong></td><td>Credential management — never hardcode secrets agents can see</td></tr>
-      <tr><td><strong>Tailscale</strong></td><td>Zero-config VPN — expose local agent services securely</td></tr>
-      <tr><td><strong>Cloudflare</strong></td><td>DDoS protection, tunnels, Workers for agent webhooks</td></tr>
-      <tr><td><strong>Homebrew</strong></td><td>Mac package manager — install agent dependencies fast</td></tr>
+      <thead>
+        <tr><th>Tool</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1Password / Bitwarden</strong></td><td>Credential management — never hardcode secrets agents can see</td></tr>
+        <tr><td><strong>Tailscale</strong></td><td>Zero-config VPN — expose local agent services securely</td></tr>
+        <tr><td><strong>Cloudflare</strong></td><td>DDoS protection, tunnels, Workers for agent webhooks</td></tr>
+        <tr><td><strong>Homebrew</strong></td><td>Mac package manager — install agent dependencies fast</td></tr>
+      </tbody>
     </table>
     <p class="callout">Rule: credentials must never appear in any file agents can read.</p>
     <aside class="notes">
@@ -1149,13 +1162,17 @@ agents/
   <section>
     <h3>Harness Components</h3>
     <table class="tool-table">
-      <tr><th>Component</th><th>Purpose</th></tr>
-      <tr><td><strong>Agent Definitions</strong></td><td>Role names, responsibilities, inputs, outputs</td></tr>
-      <tr><td><strong>Document Templates</strong></td><td>REQ, ARCH, handoff, session-log, test-plan formats</td></tr>
-      <tr><td><strong>Sprint Skills</strong></td><td><code>/bootstrap</code>, <code>/go</code>, <code>/plan</code> playbooks</td></tr>
-      <tr><td><strong>Commit Convention</strong></td><td><code>[Prog]</code>, <code>[Arch]</code> prefixes make git searchable by agent</td></tr>
-      <tr><td><strong>Quality Gate</strong></td><td>Tech Lead review is mandatory before sprint closes</td></tr>
-      <tr><td><strong>Handoff Protocol</strong></td><td>Structured Markdown files agents use to pass context</td></tr>
+      <thead>
+        <tr><th>Component</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Agent Definitions</strong></td><td>Role names, responsibilities, inputs, outputs</td></tr>
+        <tr><td><strong>Document Templates</strong></td><td>REQ, ARCH, handoff, session-log, test-plan formats</td></tr>
+        <tr><td><strong>Sprint Skills</strong></td><td><code>/bootstrap</code>, <code>/go</code>, <code>/plan</code> playbooks</td></tr>
+        <tr><td><strong>Commit Convention</strong></td><td><code>[Prog]</code>, <code>[Arch]</code> prefixes make git searchable by agent</td></tr>
+        <tr><td><strong>Quality Gate</strong></td><td>Tech Lead review is mandatory before sprint closes</td></tr>
+        <tr><td><strong>Handoff Protocol</strong></td><td>Structured Markdown files agents use to pass context</td></tr>
+      </tbody>
     </table>
     <aside class="notes">
       The most valuable components aren't the skills — it's the templates and conventions.
@@ -1288,14 +1305,18 @@ claude mcp add github-server -- npx @modelcontextprotocol/server-github
   <section>
     <h3>MCP Server Categories</h3>
     <table class="tool-table">
-      <tr><th>Category</th><th>Examples</th><th>What agents gain</th></tr>
-      <tr><td><strong>Code &amp; Git</strong></td><td>GitHub, GitLab</td><td>Read PRs/issues, create branches, comment on code</td></tr>
-      <tr><td><strong>Databases</strong></td><td>Postgres, SQLite, DuckDB</td><td>Query data, generate reports, run migrations</td></tr>
-      <tr><td><strong>Browser</strong></td><td>Playwright, Puppeteer</td><td>Screenshot, click, fill forms, scrape pages</td></tr>
-      <tr><td><strong>Design</strong></td><td>Figma</td><td>Read designs, generate code from components</td></tr>
-      <tr><td><strong>Comms</strong></td><td>Slack, Linear, Notion</td><td>Post updates, create tickets, read docs</td></tr>
-      <tr><td><strong>Files</strong></td><td>Google Drive, S3</td><td>Read/write remote files without manual download</td></tr>
-      <tr><td><strong>Search</strong></td><td>Brave, Exa</td><td>Web search without leaving the agent session</td></tr>
+      <thead>
+        <tr><th>Category</th><th>Examples</th><th>What agents gain</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Code &amp; Git</strong></td><td>GitHub, GitLab</td><td>Read PRs/issues, create branches, comment on code</td></tr>
+        <tr><td><strong>Databases</strong></td><td>Postgres, SQLite, DuckDB</td><td>Query data, generate reports, run migrations</td></tr>
+        <tr><td><strong>Browser</strong></td><td>Playwright, Puppeteer</td><td>Screenshot, click, fill forms, scrape pages</td></tr>
+        <tr><td><strong>Design</strong></td><td>Figma</td><td>Read designs, generate code from components</td></tr>
+        <tr><td><strong>Comms</strong></td><td>Slack, Linear, Notion</td><td>Post updates, create tickets, read docs</td></tr>
+        <tr><td><strong>Files</strong></td><td>Google Drive, S3</td><td>Read/write remote files without manual download</td></tr>
+        <tr><td><strong>Search</strong></td><td>Brave, Exa</td><td>Web search without leaving the agent session</td></tr>
+      </tbody>
     </table>
     <aside class="notes">
       The Playwright MCP server deserves special mention — it's used in this

@@ -3,9 +3,9 @@
 ## Sprint 6 — Slide Quality Fixes (2026-04-16 → )
 
 ### Programmer
-- [ ] [Prog] Add `<thead>`/`<tbody>` to 5 tables missing them (h=7v1, h=7v2, h=7v4, h=9v3, h=10v3) — ref QA-overflow-sprint6-2026-04-16.md Fix A
-- [ ] [Prog] Move inline `style="gap:1em"` overrides on two-col slides (h=0v2, h=0v3) to a `.two-col.compact` CSS class in custom.css — ref Fix C
-- [ ] [Prog] Verify "Gemini / Antigravity" product name on h=7,v=1 is still current; update to correct public name if needed — ref Fix D
+- [x] [Prog] Add `<thead>`/`<tbody>` to 5 tables missing them (h=7v1, h=7v2, h=7v4, h=9v3, h=10v3) — all 6 tables now have correct semantic markup
+- [x] [Prog] Move inline `style="gap:1em"` overrides on two-col slides (h=0v2, h=0v3) to `.two-col.compact` CSS class in custom.css
+- [x] [Prog] Update "Gemini / Antigravity" → "Gemini / Jules" on h=7v1; update speaker notes to reference Jules
 
 ### QA Agent
 - [ ] [QA] Run overflow check after Programmer fixes
