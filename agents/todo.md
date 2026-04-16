@@ -52,13 +52,6 @@
 
 ---
 
-## Backlog (Future Sprints)
-
-- [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
-- [ ] [Prog] Optional: publish to GitHub Pages
-
----
-
 ## Completed — Sprint 1 (2026-04-15)
 
 ### Product Manager
