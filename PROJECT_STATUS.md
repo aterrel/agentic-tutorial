@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md — agentic-workflow-tutorial
 
-**Last Updated**: 2026-04-16 (Sprint 5 closed — TL Approved)
-**Current Sprint**: Maintenance / On-Demand
-**Sprint Goal**: No active sprint — all objectives met
+**Last Updated**: 2026-04-16 (Sprint 6 opened — Slide Quality Fixes)
+**Current Sprint**: Sprint 6 — Slide Quality Fixes
+**Sprint Goal**: Fix HTML table semantics, extract CSS modifier class, verify product name accuracy
 
 ---
 
@@ -12,24 +12,35 @@
 |------|--------|-------|
 | Requirements | 🟢 Green | REQ-0001 through REQ-0004 all Implemented |
 | Architecture | 🟢 Green | ARCH-001 Approved |
-| Implementation | 🟢 Green | All content committed and TL-approved (Sprints 1–5) |
+| Implementation | 🟡 Yellow | Sprint 6 P0 fixes pending (table semantics, CSS class, product name) |
 | Tests / Validation | 🟢 Green | validate_slides.py + CI + Playwright browser validation + accessibility audit |
 | Documentation | 🟢 Green | README, all stage READMEs, speaker notes, diagrams, CLAUDE.md /plan process |
 | CI / Deployment | 🟢 Green | GitHub Actions CI + GitHub Pages deploy workflow ready |
 
 ---
 
-## No Active Sprint
+## Sprint 6 — Slide Quality Fixes
 
-The project is feature-complete as of Sprint 5. All P0 and P1 objectives have been met.
+**Status**: 🟡 In Progress
+
+**Sprint Goal**: Address P0 findings from QA overflow audit: fix HTML table semantics, extract CSS modifier class, verify product name accuracy.
+
+**Sprint Backlog:**
+
+| Task | Owner | Priority | Status |
+|------|-------|----------|--------|
+| Add `<thead>`/`<tbody>` to 5 tables (h=7v1, h=7v2, h=7v4, h=9v3, h=10v3) | Programmer | P0 | Pending |
+| Move inline `gap:1em` overrides to `.two-col.compact` CSS class (h=0v2, h=0v3) | Programmer | P0 | Pending |
+| Verify / update "Gemini / Antigravity" product name on h=7v1 | Programmer | P0 | Pending |
+| Run overflow check after Programmer fixes | QA Agent | P0 | Blocked |
+| Sprint 6 code review | Tech Lead | P0 | Blocked (triggers at sprint end) |
 
 **Future work (on-demand):**
 - Add PDF export documentation (manual process via `?print-pdf`)
 - Add additional stage diagrams (Stage 3 single-agent)
 - Expand appendix speaker notes with discussion questions
 - Formal color contrast measurement with axe-core
-
----
+- Optional: split "Skill Anatomy" slide into two slides (ref QA Fix B)
 
 ---
 

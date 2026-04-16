@@ -1,5 +1,20 @@
 # agents/todo.md — agentic-workflow-tutorial Task Tracker
 
+## Sprint 6 — Slide Quality Fixes (2026-04-16 → )
+
+### Programmer
+- [ ] [Prog] Add `<thead>`/`<tbody>` to 5 tables missing them (h=7v1, h=7v2, h=7v4, h=9v3, h=10v3) — ref QA-overflow-sprint6-2026-04-16.md Fix A
+- [ ] [Prog] Move inline `style="gap:1em"` overrides on two-col slides (h=0v2, h=0v3) to a `.two-col.compact` CSS class in custom.css — ref Fix C
+- [ ] [Prog] Verify "Gemini / Antigravity" product name on h=7,v=1 is still current; update to correct public name if needed — ref Fix D
+
+### QA Agent
+- [ ] [QA] Run overflow check after Programmer fixes
+
+### Tech Lead
+- [!] [Tech-Lead] Sprint 6 code review (blocked — triggers at sprint end)
+
+---
+
 ## Sprint 5 — Content Fixes + Orientation Slides (2026-04-16 → )
 
 ### Claude Manager
@@ -19,6 +34,7 @@
 - [ ] [Prog] Optional: add Stage 3 single-agent architecture diagram
 - [ ] [QA] Formal color contrast audit with axe-core
 - [ ] [Prog] Optional: expand appendix speaker notes with discussion questions
+- [ ] [Prog] Optional: split "Skill Anatomy" slide (h=8,v=2) into two slides — 15 list items is the densest slide, may be hard to read at small venues — ref QA-overflow-sprint6-2026-04-16.md Fix B
 
 ---
 
