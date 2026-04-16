@@ -6,13 +6,13 @@
 - [x] [Claude-Mgr] Process: run /plan before /go at each session start — adopted this session
 
 ### Programmer
-- [ ] [Prog] Fix slide 0/2 ("The Legacy Code Reality") — content overflows the slide, reduce font sizes or trim content to fit
-- [ ] [Prog] Add a "What Is Claude Code?" orientation slide at h=0 v=3 (before Prerequisites) covering: LLM model (Sonnet/Opus/Haiku), CLI harness, built-in tool categories (file ops, search, execution, web, code intelligence), extensibility layer (MCP servers, skills, hooks, subagents). Ref: code.claude.com/docs/en/how-claude-code-works.md
-- [ ] [Prog] Add prompt modes slide in Stage 1 after "Key Techniques" — table of 6 permission modes (Default, Plan, acceptEdits, Auto, bypassPermissions, dontAsk) + headless -p flag. Ref: code.claude.com/docs/en/permission-modes.md
-- [ ] [Prog] Update CLAUDE.md dev workflow section to document /plan-before-/go process
+- [x] [Prog] Fix slide 0/2 ("The Legacy Code Reality") — content overflows the slide, reduce font sizes or trim content to fit
+- [x] [Prog] Add a "What Is Claude Code?" orientation slide at h=0 v=3 (before Prerequisites) covering: LLM model (Sonnet/Opus/Haiku), CLI harness, built-in tool categories (file ops, search, execution, web, code intelligence), extensibility layer (MCP servers, skills, hooks, subagents). Ref: code.claude.com/docs/en/how-claude-code-works.md
+- [x] [Prog] Add prompt modes slide in Stage 1 after "Key Techniques" — table of 6 permission modes (Default, Plan, acceptEdits, Auto, bypassPermissions, dontAsk) + headless -p flag. Ref: code.claude.com/docs/en/permission-modes.md
+- [x] [Prog] Update CLAUDE.md dev workflow section to document /plan-before-/go process
 
 ### Tech Lead
-- [!] [Tech-Lead] Sprint 5 code review (blocked — triggers at sprint end)
+- [ ] [Tech-Lead] Sprint 5 code review (all Programmer tasks complete)
 
 ## Future Work (no active sprint)
 - [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode

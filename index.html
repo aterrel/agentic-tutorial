@@ -59,24 +59,24 @@
 
   <section>
     <h2>The Legacy Code Reality</h2>
-    <p style="font-size:0.8em;color:#aaa;margin-bottom:0.4em;">Key insights from Michael Feathers, <em>Working Effectively with Legacy Code</em></p>
-    <div class="two-col">
-      <div>
-        <p><strong>The definition</strong></p>
-        <blockquote style="font-size:0.75em;">"To me, legacy code is simply code without tests."</blockquote>
-        <p style="font-size:0.75em;">Not old code. Not bad code. Code you can't safely change.</p>
-        <p><strong>The dilemma</strong></p>
-        <blockquote style="font-size:0.75em;">"When we change code, we should have tests in place. To put tests in place, we often have to change code."</blockquote>
+    <p style="font-size:0.7em;color:#aaa;margin-bottom:0.2em;">Key insights from Michael Feathers, <em>Working Effectively with Legacy Code</em></p>
+    <div class="two-col" style="gap:1em;">
+      <div style="padding:0.6em 0.8em;">
+        <p style="margin:0 0 0.2em;font-size:0.8em;"><strong>The definition</strong></p>
+        <blockquote style="font-size:0.68em;margin:0.2em 0;">"To me, legacy code is simply code without tests."</blockquote>
+        <p style="font-size:0.68em;margin:0.2em 0 0.4em;">Not old code. Not bad code. Code you can't safely change.</p>
+        <p style="margin:0 0 0.2em;font-size:0.8em;"><strong>The dilemma</strong></p>
+        <blockquote style="font-size:0.68em;margin:0.2em 0;">"When we change code, we should have tests in place. To put tests in place, we often have to change code."</blockquote>
       </div>
-      <div>
-        <p><strong>Feathers' techniques</strong></p>
-        <ul style="font-size:0.75em;">
+      <div style="padding:0.6em 0.8em;">
+        <p style="margin:0 0 0.2em;font-size:0.8em;"><strong>Feathers' techniques</strong></p>
+        <ul style="font-size:0.68em;margin:0.2em 0;">
           <li><strong>Seams</strong> — places to alter behavior without editing that spot</li>
           <li><strong>Characterization tests</strong> — document what code <em>does</em> (not what it <em>should</em>)</li>
           <li><strong>Scratch refactor</strong> — throw-away exploration to understand</li>
           <li><strong>Sprout / Wrap</strong> — add tested code alongside untested</li>
         </ul>
-        <p class="fragment callout" style="font-size:0.75em;">AI agents break the dilemma: write 20 characterization tests in 30 seconds, find seams automatically, iterate until safe.</p>
+        <p class="fragment callout" style="font-size:0.68em;margin-top:0.5em;">AI agents break the dilemma: write 20 characterization tests in 30 seconds, find seams automatically, iterate until safe.</p>
       </div>
     </div>
     <aside class="notes">
@@ -96,6 +96,62 @@
       Feathers' techniques become your prompting vocabulary: "Find the seams in this class,"
       "Write characterization tests for this function," "Use the Sprout Method to add
       validation without touching the existing logic."
+    </aside>
+  </section>
+
+  <section>
+    <h2>What Is Claude Code?</h2>
+    <p style="font-size:0.75em;color:#aaa;margin-bottom:0.5em;">A CLI agent that applies an LLM to your codebase using a structured tool layer</p>
+    <div class="two-col" style="gap:1em;">
+      <div style="padding:0.7em 0.9em;">
+        <p style="margin:0 0 0.3em;font-size:0.82em;"><strong>The model layer</strong></p>
+        <ul style="font-size:0.72em;margin:0;">
+          <li><strong>Sonnet</strong> — fast, cost-effective, everyday tasks</li>
+          <li><strong>Opus</strong> — most capable, complex reasoning</li>
+          <li><strong>Haiku</strong> — lightweight, high throughput</li>
+        </ul>
+        <p style="margin:0.6em 0 0.3em;font-size:0.82em;"><strong>Built-in tool categories</strong></p>
+        <ul style="font-size:0.72em;margin:0;">
+          <li>File ops (read, write, edit)</li>
+          <li>Search (glob, grep, semantic)</li>
+          <li>Execution (bash, test runners)</li>
+          <li>Web (fetch, search)</li>
+          <li>Code intelligence (LSP, definitions)</li>
+        </ul>
+      </div>
+      <div style="padding:0.7em 0.9em;">
+        <p style="margin:0 0 0.3em;font-size:0.82em;"><strong>The extensibility layer</strong></p>
+        <ul style="font-size:0.72em;margin:0;">
+          <li><strong>MCP servers</strong> — plug in external tools (Playwright, databases, APIs)</li>
+          <li><strong>Skills</strong> — reusable slash commands (<code>/commit</code>, <code>/go</code>)</li>
+          <li><strong>Hooks</strong> — shell triggers on tool events (pre-edit, post-bash)</li>
+          <li><strong>Sub-agents</strong> — spawn specialized agents via the Agent tool</li>
+        </ul>
+        <p class="callout" style="font-size:0.72em;margin-top:0.6em;">The CLI harness is the glue: it manages the conversation loop, tool execution, permissions, and context window for you.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Claude Code is not just a chat interface to a model — it is a structured agentic harness.
+      The three layers are distinct:
+
+      1. The MODEL (Sonnet/Opus/Haiku) does the reasoning and generates responses and tool calls.
+         You choose the model based on cost/capability trade-offs. Opus for hard problems,
+         Sonnet for everyday work, Haiku for high-volume automated tasks.
+
+      2. The TOOL LAYER is what makes it an agent. The model can read files, run tests,
+         search the web, and execute bash commands. Without tools, it's just a chat.
+         The five tool categories cover ~95% of software engineering work.
+
+      3. The EXTENSIBILITY LAYER lets you customize the harness. MCP servers add domain-specific
+         tools (e.g., Playwright for browser automation). Skills are reusable prompts packaged
+         as slash commands. Hooks let you enforce policy (e.g., run linting after every edit).
+         Sub-agents let one agent spawn specialists for focused subtasks.
+
+      This tutorial was built using all four layers: MCP (Playwright), Skills (/go, /bootstrap),
+      and sub-agents (Programmer, QA Agent, Tech Lead). The presentation you're watching is
+      a live artifact of that process.
+
+      Discussion: What layer would you customize first for your team's workflow?
     </aside>
   </section>
 
@@ -174,6 +230,53 @@ $ claude "Explain what this SQL query does"</code></pre>
       Claude Code can read files, run commands, and search the codebase — use those capabilities.
       A prompt like "look at src/auth.py and tell me why the login is failing" is far more
       effective than pasting 200 lines of code into the chat.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Permission Modes</h3>
+    <p style="font-size:0.75em;color:#aaa;margin-bottom:0.5em;">Control how much autonomy Claude Code has — match the mode to the task</p>
+    <table class="tool-table">
+      <thead>
+        <tr><th>Mode</th><th>How to activate</th><th>Claude can…</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Default</strong></td><td>(interactive)</td><td>Read freely; ask before write/exec</td></tr>
+        <tr><td><strong>Plan</strong></td><td><code>/plan</code> or <code>--plan</code></td><td>Think and outline; no file writes</td></tr>
+        <tr><td><strong>acceptEdits</strong></td><td><code>--acceptEdits</code></td><td>Auto-approve file edits; prompt for bash</td></tr>
+        <tr><td><strong>Auto</strong></td><td><code>--auto</code></td><td>Auto-approve edits + safe bash; prompt for risky cmds</td></tr>
+        <tr><td><strong>bypassPermissions</strong></td><td><code>--bypassPermissions</code></td><td>Full autonomy — no prompts (use carefully)</td></tr>
+        <tr><td><strong>Headless</strong></td><td><code>claude -p "…"</code></td><td>Non-interactive, pipe-friendly, CI-safe</td></tr>
+      </tbody>
+    </table>
+    <aside class="notes">
+      Choosing the right permission mode is one of the highest-leverage decisions in an agentic
+      workflow. Too restrictive → you approve every trivial file write. Too permissive →
+      Claude runs a migration on your production database.
+
+      The six modes form a spectrum:
+
+      DEFAULT: Best for exploratory work where you want to stay in the loop. Claude reads
+      freely and shows you diffs before writing. This is the safe learning mode.
+
+      PLAN (/plan flag): Forces Claude to produce a plan and stop before acting. Invaluable
+      for complex tasks — you review the plan, catch mistakes early, then run /go or
+      --acceptEdits for execution. This tutorial uses /plan before every /go session.
+
+      ACCEPTEDITS: Approves file changes automatically but still prompts for bash execution.
+      Good for coding tasks where you trust the edits but want to control what runs.
+
+      AUTO: Approves edits and "safe" bash commands (no rm, no network). Good for test-driven
+      development cycles where the only bash needed is running tests.
+
+      BYPASSPERMISSIONS: Full autonomy. Used in CI pipelines or long overnight runs.
+      Never use in a production environment directory without understanding what "full autonomy" means.
+
+      HEADLESS (-p flag): One-shot non-interactive mode. Perfect for CI, pre-commit hooks,
+      or piping Claude's output into another tool. No conversation loop — just input → output.
+
+      Discussion: Which mode would you use for a 3-hour autonomous refactor task?
+      (Answer: Plan first, then Auto or bypassPermissions with a worktree for isolation.)
     </aside>
   </section>
 

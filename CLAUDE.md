@@ -133,6 +133,21 @@ No database entities. Key content artifacts:
 
 ## Development Workflow
 
+### Session Start (required)
+
+Before running `/go` at the start of any session, always run `/plan` first:
+
+```
+/plan   ← orient to current sprint, review todo.md, confirm approach
+/go     ← execute the sprint with agents
+```
+
+This prevents agents from working on stale assumptions or repeating completed work.
+The planning step reads `PROJECT_STATUS.md`, `agents/todo.md`, and recent git log before
+activating any sprint agents.
+
+### Per-task workflow
+
 1. Check `agents/todo.md` for your assigned tasks
 2. Read relevant REQ + ARCH documents before implementing
 3. Write or update slides in `slides/` and examples in `examples/`
