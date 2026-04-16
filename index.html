@@ -58,6 +58,48 @@
   </section>
 
   <section>
+    <h2>The Legacy Code Reality</h2>
+    <p style="font-size:0.8em;color:#aaa;margin-bottom:0.4em;">Key insights from Michael Feathers, <em>Working Effectively with Legacy Code</em></p>
+    <div class="two-col">
+      <div>
+        <p><strong>The definition</strong></p>
+        <blockquote style="font-size:0.75em;">"To me, legacy code is simply code without tests."</blockquote>
+        <p style="font-size:0.75em;">Not old code. Not bad code. Code you can't safely change.</p>
+        <p><strong>The dilemma</strong></p>
+        <blockquote style="font-size:0.75em;">"When we change code, we should have tests in place. To put tests in place, we often have to change code."</blockquote>
+      </div>
+      <div>
+        <p><strong>Feathers' techniques</strong></p>
+        <ul style="font-size:0.75em;">
+          <li><strong>Seams</strong> — places to alter behavior without editing that spot</li>
+          <li><strong>Characterization tests</strong> — document what code <em>does</em> (not what it <em>should</em>)</li>
+          <li><strong>Scratch refactor</strong> — throw-away exploration to understand</li>
+          <li><strong>Sprout / Wrap</strong> — add tested code alongside untested</li>
+        </ul>
+        <p class="fragment callout" style="font-size:0.75em;">AI agents break the dilemma: write 20 characterization tests in 30 seconds, find seams automatically, iterate until safe.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Michael Feathers wrote this book in 2004 and it remains essential reading. His key insight
+      is that "legacy" is not a temporal property — it's the absence of tests. Most production
+      codebases meet this definition for significant portions of their surface area.
+
+      The core dilemma: you need tests to change safely, but you need to change to add tests.
+      Traditional advice says "do it carefully, a little at a time." That's slow.
+
+      AI agents change the equation entirely:
+      - Characterization tests (what does this code actually do?) take 30 seconds instead of hours
+      - Seams (where can I inject test doubles?) can be found by reading the dependency graph
+      - Sprout method/class (add new tested code alongside old untested code) is the safest
+        path for incremental AI-assisted modernization
+
+      Feathers' techniques become your prompting vocabulary: "Find the seams in this class,"
+      "Write characterization tests for this function," "Use the Sprout Method to add
+      validation without touching the existing logic."
+    </aside>
+  </section>
+
+  <section>
     <h2>Prerequisites</h2>
     <ul>
       <li>Claude Code CLI installed (<code>npm install -g @anthropic-ai/claude-code</code>)</li>

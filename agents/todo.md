@@ -3,7 +3,7 @@
 ## Sprint 3 — CI + Content + Diagrams (2026-04-16 → )
 
 ### Programmer
-- [ ] [Prog] Add intro slide on key points from Michael Feathers' "Working Effectively with Legacy Code"
+- [x] [Prog] Add intro slide on key points from Michael Feathers' "Working Effectively with Legacy Code"
 - [ ] [Prog] Add GitHub Actions CI for validate_slides.py (S2-05)
 - [ ] [Prog] Add `assets/img/` diagrams for multi-agent and worktree stages
 
