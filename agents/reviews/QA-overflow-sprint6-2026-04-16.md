@@ -288,3 +288,30 @@ Before next delivery, confirm whether "Antigravity" is still the correct public 
 ---
 
 *QA Agent — Sprint 6 — 2026-04-16*
+
+---
+
+## Sprint 6 Post-Fix Verification (commit 6bedaf6)
+
+**Date**: 2026-04-16
+
+### Overflow check result
+
+```
+Checking slides for overflow: /Users/aterrel/Dev/aterrel/agentic-tutorial/index.html
+
+No overflow detected on any slides.
+
+Total slides checked: 53
+```
+
+### Fix verification
+
+| Fix | Expected | Actual | Pass? |
+|-----|----------|--------|-------|
+| Fix A: `<thead>` count | 6 | 6 | ✅ |
+| Fix C: inline `gap:1em` | 0 | 0 | ✅ |
+| Fix C: `.two-col.compact` in CSS | present | present | ✅ |
+| Fix D: "Jules" in h=7v1 | present | present | ✅ |
+
+**Verdict**: PASS
