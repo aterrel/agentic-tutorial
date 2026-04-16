@@ -15,26 +15,28 @@
 
 ---
 
-## Sprint 5 — Content Fixes + Orientation Slides (2026-04-16 → )
-
-### Claude Manager
-- [x] [Claude-Mgr] Process: run /plan before /go at each session start — adopted this session
-
-### Programmer
-- [x] [Prog] Fix slide 0/2 ("The Legacy Code Reality") — content overflows the slide, reduce font sizes or trim content to fit
-- [x] [Prog] Add a "What Is Claude Code?" orientation slide at h=0 v=3 (before Prerequisites) covering: LLM model (Sonnet/Opus/Haiku), CLI harness, built-in tool categories (file ops, search, execution, web, code intelligence), extensibility layer (MCP servers, skills, hooks, subagents). Ref: code.claude.com/docs/en/how-claude-code-works.md
-- [x] [Prog] Add prompt modes slide in Stage 1 after "Key Techniques" — table of 6 permission modes (Default, Plan, acceptEdits, Auto, bypassPermissions, dontAsk) + headless -p flag. Ref: code.claude.com/docs/en/permission-modes.md
-- [x] [Prog] Update CLAUDE.md dev workflow section to document /plan-before-/go process
-
-### Tech Lead
-- [x] [Tech-Lead] Sprint 5 code review — Approved (2026-04-16)
-
 ## Future Work (no active sprint)
 - [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
 - [ ] [Prog] Optional: add Stage 3 single-agent architecture diagram
 - [ ] [QA] Formal color contrast audit with axe-core
 - [ ] [Prog] Optional: expand appendix speaker notes with discussion questions
 - [ ] [Prog] Optional: split "Skill Anatomy" slide (h=8,v=2) into two slides — 15 list items is the densest slide, may be hard to read at small venues — ref QA-overflow-sprint6-2026-04-16.md Fix B
+
+---
+
+## Completed — Sprint 5 (2026-04-16)
+
+### Claude Manager
+- [x] [Claude-Mgr] Process: run /plan before /go at each session start — adopted this session
+
+### Programmer
+- [x] [Prog] Fix slide 0/2 ("The Legacy Code Reality") — overflow fixed, font sizes reduced
+- [x] [Prog] Add "What Is Claude Code?" orientation slide at h=0 v=3
+- [x] [Prog] Add prompt modes slide in Stage 1 after "Key Techniques"
+- [x] [Prog] Update CLAUDE.md dev workflow section to document /plan-before-/go process
+
+### Tech Lead
+- [x] [Tech-Lead] Sprint 5 code review — Approved (2026-04-16)
 
 ---
 
