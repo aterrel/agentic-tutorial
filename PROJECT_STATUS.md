@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — agentic-workflow-tutorial
 
-**Last Updated**: 2026-04-15
+**Last Updated**: 2026-04-15 (updated by /go)
 **Current Sprint**: Sprint 1
 **Sprint Goal**: Build the core reveal.js presentation skeleton and Stage 1–3 example directories end-to-end
 
@@ -10,12 +10,12 @@
 
 | Area | Status | Notes |
 |------|--------|-------|
-| Requirements | 🟡 Yellow | REQ-0001, REQ-0002 created; details TBD |
-| Architecture | 🟡 Yellow | ARCH-001 created; not yet reviewed |
-| Implementation | 🔴 Red | Nothing built yet |
-| Tests / Validation | 🔴 Red | No validate script yet |
-| Documentation | 🟢 Green | CLAUDE.md, REQ docs, ARCH docs created |
-| CI / Deployment | 🔴 Red | No CI pipeline yet |
+| Requirements | 🟢 Green | REQ-0001, REQ-0002 Active; test plans written |
+| Architecture | 🟢 Green | ARCH-001 Approved |
+| Implementation | 🟢 Green | index.html + all 5 examples + validator complete |
+| Tests / Validation | 🟡 Yellow | validate_slides.py OK (21/21); browser validation pending |
+| Documentation | 🟢 Green | CLAUDE.md, REQ docs, ARCH docs, test plans, README.md |
+| CI / Deployment | 🔴 Red | No CI pipeline (future sprint) |
 
 ---
 
@@ -71,6 +71,15 @@
 - [x] [Claude-Mgr] REQ-0002 created
 - [x] [Claude-Mgr] ARCH-001 created
 - [x] [Claude-Mgr] Arch → Programmer handoff created
+- [x] [Prod-Mgr] REQ-0001, REQ-0002 reviewed
+- [x] [Arch] ARCH-001 approved
+- [x] [Prog] index.html — reveal.js presentation (5 stages, 20+ slides, speaker notes)
+- [x] [Prog] All 5 examples/ directories with READMEs and supporting files
+- [x] [Prog] scripts/validate_slides.py — exit 0 (21 paths)
+- [x] [Prog] assets/css/custom.css, README.md
+- [x] [QA] TP-REQ-0001.md — 14 test cases for presentation
+- [x] [QA] TP-REQ-0002.md — 11 test cases for example directories
+- [x] [QA] validate_slides.py confirmed exit 0
 
 ---
 
@@ -79,11 +88,11 @@
 | Agent | Status | Current Task |
 |-------|--------|--------------|
 | Claude Manager | Done | Bootstrap complete |
-| Product Manager | Pending | Refine REQ-0001, REQ-0002 |
-| Software Architect | Pending | Review ARCH-001 |
-| Programmer | Ready | Read ARCH-001 + handoff, begin implementation |
-| QA Agent | Ready | Write test plans for REQ-0001, REQ-0002 |
-| Tech Lead | Blocked | Awaiting Programmer sprint completion |
+| Product Manager | Done | REQ-0001, REQ-0002 reviewed |
+| Software Architect | Done | ARCH-001 approved |
+| Programmer | Done | All Sprint 1 implementation committed |
+| QA Agent | Done | Test plans written; browser validation pending (user) |
+| Tech Lead | Ready | Sprint 1 code review — activate on next /go |
 
 ---
 
