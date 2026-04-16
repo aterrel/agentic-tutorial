@@ -43,6 +43,7 @@
       <li><strong>Multi-Agent</strong> — sub-agents and orchestration</li>
       <li><strong>Worktrees</strong> — parallel agents on isolated branches</li>
     </ol>
+    <p style="font-size:0.7em;color:#666;margin-top:1em;">Appendix: <strong>A</strong> Tools · <strong>B</strong> Skills · <strong>C</strong> Harnesses · <strong>D</strong> MCPs</p>
     <aside class="notes">
       Each stage is a force multiplier on the previous. A skilled prompter is 2x faster.
       Specification-driven work is 4x faster and produces fewer surprises. Full multi-agent
@@ -50,6 +51,9 @@
 
       The goal is not to automate away thinking — it's to automate away toil so you
       can focus on the hard problems.
+
+      The four appendices (A–D) are reference material: the tools landscape, the skills
+      system, harness frameworks, and MCP integration. Navigate to them with the O overview.
     </aside>
   </section>
 
@@ -599,6 +603,550 @@ cat README.md</code></pre>
       The tutorial source is open — fork it, adapt it, submit PRs.
       The workflow/ documents are the most reusable part: copy agents/workflow/ into
       any project and you have the full multi-agent system.
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     APPENDIX A — Tools Landscape
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Appendix A</div>
+    <h2>The Agentic Developer's Toolkit</h2>
+    <p class="stage-tagline">What practitioners actually use</p>
+    <aside class="notes">
+      This appendix catalogues the tools that professional agentic developers reach for.
+      Source: heavychain.org/uses — a curated "uses" page from a production AI engineering shop.
+      No tool is mandatory. These are common patterns observed in the wild.
+    </aside>
+  </section>
+
+  <section>
+    <h3>AI Models &amp; Agents</h3>
+    <table class="tool-table">
+      <tr><th>Tool</th><th>Role</th></tr>
+      <tr><td><strong>Claude Code</strong></td><td>Agentic coding — primary orchestrator and implementer</td></tr>
+      <tr><td><strong>Gemini / Antigravity</strong></td><td>Google's multimodal and agentic coding alternatives</td></tr>
+      <tr><td><strong>Codex / ChatGPT</strong></td><td>OpenAI alternatives; ChatGPT Voice useful for dictation</td></tr>
+      <tr><td><strong>Manus</strong></td><td>General-purpose research automation agent</td></tr>
+      <tr><td><strong>Taskmaster</strong></td><td>AI-driven project management and task decomposition</td></tr>
+      <tr><td><strong>SuperWhisper</strong></td><td>Voice-to-text — narrate prompts instead of typing</td></tr>
+    </table>
+    <aside class="notes">
+      Claude Code is the primary orchestrator in this tutorial's workflow.
+      Gemini Antigravity (from DeepMind) is a competitor worth watching.
+      SuperWhisper is underrated — narrating a prompt while walking often produces
+      better context than typing. Voice is a natural fit for multi-agent tasking.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Development Environment</h3>
+    <table class="tool-table">
+      <tr><th>Tool</th><th>Role</th></tr>
+      <tr><td><strong>Ghost TTY</strong></td><td>GPU-accelerated terminal — fast rendering for long agent outputs</td></tr>
+      <tr><td><strong>TMUX</strong></td><td>Terminal multiplexer — run multiple Claude sessions side-by-side</td></tr>
+      <tr><td><strong>Docker / Compose</strong></td><td>Containerise agent environments for reproducibility</td></tr>
+      <tr><td><strong>Rectangle</strong></td><td>Window manager — arrange terminal + browser + editor quickly</td></tr>
+      <tr><td><strong>Finicky</strong></td><td>Route URLs to specific browsers (useful for preview vs. auth)</td></tr>
+    </table>
+    <p class="fragment callout">TMUX + git worktrees = the natural habitat for Stage 5 parallel agents.</p>
+    <aside class="notes">
+      TMUX is the essential companion to Stage 5 worktrees.
+      Split a TMUX pane for each worktree — you can watch both agents simultaneously.
+      Ghost TTY's GPU rendering means long Claude outputs (100+ lines) don't lag.
+      Docker ensures each agent session gets a reproducible environment.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Languages, Frameworks &amp; Databases</h3>
+    <div class="two-col">
+      <div>
+        <h4>Languages &amp; Frameworks</h4>
+        <ul>
+          <li><strong>Python / FastAPI</strong> — backend services, scripts</li>
+          <li><strong>TypeScript / React</strong> — frontends and CLIs</li>
+          <li><strong>Daisy UI</strong> — Tailwind component library</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Data &amp; APIs</h4>
+        <ul>
+          <li><strong>PostgreSQL + pgvector</strong> — relational + embeddings</li>
+          <li><strong>DuckDB</strong> — in-process OLAP for data wrangling</li>
+          <li><strong>SQLite</strong> — local-first, zero config</li>
+          <li><strong>ElevenLabs</strong> — voice synthesis for agents</li>
+          <li><strong>Twilio</strong> — SMS/voice notification from agents</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">
+      Python + FastAPI is the most common backend for agentic tools — large ecosystem,
+      great Claude Code support, fast iteration.
+      pgvector turns PostgreSQL into a vector store — useful for RAG pipelines agents query.
+      DuckDB is excellent for agents that need to analyse CSV/Parquet data without a server.
+      ElevenLabs lets agents produce spoken output — useful for voice interfaces.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Security &amp; DevOps</h3>
+    <table class="tool-table">
+      <tr><th>Tool</th><th>Role</th></tr>
+      <tr><td><strong>1Password / Bitwarden</strong></td><td>Credential management — never hardcode secrets agents can see</td></tr>
+      <tr><td><strong>Tailscale</strong></td><td>Zero-config VPN — expose local agent services securely</td></tr>
+      <tr><td><strong>Cloudflare</strong></td><td>DDoS protection, tunnels, Workers for agent webhooks</td></tr>
+      <tr><td><strong>Homebrew</strong></td><td>Mac package manager — install agent dependencies fast</td></tr>
+    </table>
+    <p class="callout">Rule: credentials must never appear in any file agents can read.</p>
+    <aside class="notes">
+      The biggest security mistake with agentic workflows: committing API keys to files
+      that Claude Code can read. Use 1Password or environment variables exclusively.
+      Tailscale lets you expose a local dev server to a remote Claude Code session
+      without opening firewall ports. Cloudflare Tunnels do the same publicly.
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     APPENDIX B — Skills
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Appendix B</div>
+    <h2>Skills</h2>
+    <p class="stage-tagline">Reusable, shareable playbooks for Claude Code</p>
+    <aside class="notes">
+      Skills are the answer to "I keep pasting the same instructions into every session."
+      A skill packages a procedure into a SKILL.md file, making it invocable as a
+      slash command or auto-discoverable by Claude when relevant.
+      They follow the open Agent Skills specification at agentskills.io —
+      so skills you write for Claude Code also work in Cursor, Codex, and other tools.
+    </aside>
+  </section>
+
+  <section>
+    <h3>What Is a Skill?</h3>
+    <p>A <code>SKILL.md</code> file that teaches Claude a reusable procedure.</p>
+    <pre><code class="language-bash"># Create a personal skill (available in all your projects)
+mkdir -p ~/.claude/skills/commit
+cat > ~/.claude/skills/commit/SKILL.md &lt;&lt;'EOF'
+---
+name: commit
+description: Stage and commit changes with a conventional commit message
+disable-model-invocation: true
+allowed-tools: Bash(git *)
+---
+
+1. Run git status and git diff to understand what changed
+2. Write a conventional commit message (type: description)
+3. Stage relevant files (never .env or secrets)
+4. Commit with Co-Authored-By: Claude line
+EOF</code></pre>
+    <p class="fragment">Now <code>/commit</code> is a slash command in every Claude Code session.</p>
+    <aside class="notes">
+      The name field becomes the /slash-command.
+      description tells Claude when to auto-invoke the skill.
+      disable-model-invocation: true means ONLY you can trigger /commit —
+      Claude won't decide to commit on its own (important for side-effect skills).
+      allowed-tools pre-approves git commands so Claude doesn't prompt you each time.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Skill Anatomy</h3>
+    <div class="two-col">
+      <div>
+        <h4>Frontmatter Controls</h4>
+        <ul>
+          <li><code>name</code> — the <code>/slash-command</code> name</li>
+          <li><code>description</code> — when Claude auto-invokes it</li>
+          <li><code>disable-model-invocation</code> — user-only trigger</li>
+          <li><code>user-invocable: false</code> — Claude-only (background knowledge)</li>
+          <li><code>context: fork</code> — run in isolated sub-agent</li>
+          <li><code>allowed-tools</code> — pre-approve tools</li>
+          <li><code>model</code> / <code>effort</code> — override per-skill</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Where Skills Live</h4>
+        <ul>
+          <li><code>~/.claude/skills/</code> — personal, all projects</li>
+          <li><code>.claude/skills/</code> — project-only</li>
+          <li><code>&lt;plugin&gt;/skills/</code> — bundled in a plugin</li>
+          <li>Enterprise managed settings — org-wide</li>
+        </ul>
+        <h4>Bundled Skills</h4>
+        <ul>
+          <li><code>/simplify</code> — refactor review</li>
+          <li><code>/debug</code> — systematic debugging</li>
+          <li><code>/loop</code> — recurring task runner</li>
+          <li><code>/claude-api</code> — Anthropic SDK helper</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">
+      The two invocation axes:
+        - Who triggers it: you (disable-model-invocation) vs. Claude (auto) vs. both (default)
+        - Where it runs: inline (default) vs. forked sub-agent (context: fork)
+
+      context: fork is powerful — the skill becomes the entire prompt for a sub-agent,
+      running in isolation from your conversation. Good for research, long-running tasks.
+
+      Skills are live-reloaded — edit SKILL.md and the change takes effect immediately
+      without restarting Claude Code.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Skill Registries</h3>
+    <p>Install published skill collections with one command:</p>
+    <pre><code class="language-bash"># K-Dense-AI: 133 scientific &amp; research skills
+npx skills add K-Dense-AI/scientific-agent-skills
+
+# Skills included (sample):
+#   Bioinformatics: Scanpy, BioPython, pysam
+#   Drug Discovery: RDKit, DeepChem, DiffDock
+#   Databases:      PubChem, ChEMBL, UniProt, ClinVar (78 sources)
+#   ML:             scikit-learn, PyTorch Lightning
+#   Visualization:  Matplotlib, Seaborn</code></pre>
+    <p class="fragment">Agents <em>auto-discover</em> relevant skills — no manual wiring needed.</p>
+    <aside class="notes">
+      The Agent Skills open standard (agentskills.io) means skill registries are
+      cross-platform: the same skill collection works in Claude Code, Cursor, Codex.
+
+      Auto-discovery is the key feature: if you have the BioPython skill installed and
+      you ask Claude "analyse this FASTA file", it recognises the task matches the skill
+      and loads the playbook automatically.
+
+      For domain teams (biotech, fintech, legal), curating a private skill registry
+      and deploying it via managed settings gives every Claude session the same
+      institutional knowledge — without pasting it into every prompt.
+    </aside>
+  </section>
+
+  <section>
+    <h3>This Tutorial Uses Skills</h3>
+    <p>The <code>/bootstrap</code> and <code>/go</code> commands you just ran are skills:</p>
+    <pre><code class="language-bash"># Check this project's skills
+ls .claude/skills/
+
+# bootstrap/SKILL.md — Project initialization playbook
+# go/SKILL.md       — Sprint execution loop
+# plan/SKILL.md     — Planning session</code></pre>
+    <p class="callout">Skills = reusable, shareable, version-controlled agent playbooks.</p>
+    <aside class="notes">
+      Everything in this tutorial that you invoked with /slash-command is a skill.
+      /bootstrap is a 200-line playbook that Claude follows step by step.
+      /go is the sprint execution loop — it reads PROJECT_STATUS.md, evaluates
+      state, and activates the right agents in the right order.
+
+      You can fork this tutorial, modify these skills for your team's workflow,
+      and commit them to your own repos. The skills travel with the project.
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     APPENDIX C — Harnesses
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Appendix C</div>
+    <h2>Harnesses</h2>
+    <p class="stage-tagline">Structured frameworks that wire agents together</p>
+    <aside class="notes">
+      A harness is a pre-built framework that defines how agents are organized,
+      how they communicate, what documents they produce, and how quality is gated.
+      Think of it as the scaffolding around the agents — the project structure,
+      workflow definitions, templates, and skills that make multi-agent work
+      consistent and repeatable across projects.
+    </aside>
+  </section>
+
+  <section>
+    <h3>What Is a Harness?</h3>
+    <div class="two-col">
+      <div>
+        <h4>Without a harness</h4>
+        <ul>
+          <li>Ad-hoc prompts each session</li>
+          <li>No shared context between agents</li>
+          <li>No quality gate</li>
+          <li>Hard to onboard new agents</li>
+          <li>Tribal knowledge in chat history</li>
+        </ul>
+      </div>
+      <div>
+        <h4>With a harness</h4>
+        <ul>
+          <li>Defined agent roles + responsibilities</li>
+          <li>Shared documents (REQ, ARCH, handoffs)</li>
+          <li>Mandatory review gates</li>
+          <li>New agent reads docs, not chat</li>
+          <li>Git history is the audit trail</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">
+      A harness is the difference between "I use Claude sometimes" and
+      "our team has a repeatable AI-assisted development process."
+
+      The key insight: agents don't have memory across sessions.
+      A harness solves this by externalising memory into structured documents —
+      REQ files, ARCH files, handoff documents, session logs — that any new
+      agent session can read and pick up exactly where the previous left off.
+    </aside>
+  </section>
+
+  <section>
+    <h3>The agentic-project-starter Harness</h3>
+    <p>A ready-to-use harness you can copy into any project:</p>
+    <pre><code class="language-bash"># github.com/aterrel/agentic-project-starter
+#
+# What you get:
+agents/
+├── workflow/agents.md      # 7 agent roles + responsibilities
+├── workflow/patterns.md    # Sprint cycle + handoff patterns
+├── templates/              # REQ, ARCH, handoff, session-log templates
+├── requirements/           # REQ-NNNN.md (generated by /bootstrap)
+├── architecture/           # ARCH-NNN.md (generated by /bootstrap)
+└── handoffs/               # Inter-agent communication documents
+
+.claude/skills/
+├── bootstrap/SKILL.md      # /bootstrap — full project initialisation
+├── go/SKILL.md             # /go       — sprint execution loop
+└── plan/SKILL.md           # /plan     — planning session</code></pre>
+    <aside class="notes">
+      This tutorial IS that harness in action. Everything in the agents/ directory
+      that was generated by /bootstrap came from this starter.
+
+      The workflow defines 7 roles:
+      Claude Manager → Product Manager → Software Architect → Programmer →
+      QA Agent → Tech Lead → Project Manager
+
+      Each role has defined inputs (what documents to read) and outputs
+      (what documents to produce). The Tech Lead is the quality gate —
+      no sprint closes without TL Approved.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Harness Components</h3>
+    <table class="tool-table">
+      <tr><th>Component</th><th>Purpose</th></tr>
+      <tr><td><strong>Agent Definitions</strong></td><td>Role names, responsibilities, inputs, outputs</td></tr>
+      <tr><td><strong>Document Templates</strong></td><td>REQ, ARCH, handoff, session-log, test-plan formats</td></tr>
+      <tr><td><strong>Sprint Skills</strong></td><td><code>/bootstrap</code>, <code>/go</code>, <code>/plan</code> playbooks</td></tr>
+      <tr><td><strong>Commit Convention</strong></td><td><code>[Prog]</code>, <code>[Arch]</code> prefixes make git searchable by agent</td></tr>
+      <tr><td><strong>Quality Gate</strong></td><td>Tech Lead review is mandatory before sprint closes</td></tr>
+      <tr><td><strong>Handoff Protocol</strong></td><td>Structured Markdown files agents use to pass context</td></tr>
+    </table>
+    <aside class="notes">
+      The most valuable components aren't the skills — it's the templates and conventions.
+      When every agent produces the same structured outputs, any other agent can
+      consume them without being told how.
+
+      The commit prefix convention ([Prog], [Arch], [QA]) means you can do:
+        git log --oneline | grep '\[Prog\]'
+      to see exactly what the Programmer agent produced. This is the audit trail.
+
+      Harnesses from other orgs (Heavy Chain Engineering, others) follow similar
+      patterns but with different role definitions and templates — pick one and adapt.
+    </aside>
+  </section>
+
+  <section>
+    <h3>When to Use a Harness</h3>
+    <div class="two-col">
+      <div>
+        <h4>Use a harness when:</h4>
+        <ul>
+          <li>Project spans multiple sessions or people</li>
+          <li>Multiple agent roles needed (Programmer + QA + review)</li>
+          <li>You need audit trail of what agents did</li>
+          <li>Team members need to hand off to each other</li>
+          <li>Quality must be demonstrably checked</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Skip it when:</h4>
+        <ul>
+          <li>Single-session throwaway script</li>
+          <li>Exploration / prototyping</li>
+          <li>Solo project &lt; 1 week</li>
+          <li>Task has no long-term maintenance</li>
+        </ul>
+      </div>
+    </div>
+    <p class="callout">Start from Stage 2 (specification). Add a harness when Stage 3 feels chaotic.</p>
+    <aside class="notes">
+      Don't reach for a harness on day one. Start with a CLAUDE.md (Stage 2).
+      When you find yourself repeating the same context every session, write a skill.
+      When you have multiple agents that need to coordinate, add a harness.
+      The harness is overhead — it pays for itself when the project is large enough
+      that without it, context gets lost or quality degrades.
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     APPENDIX D — MCPs
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Appendix D</div>
+    <h2>Model Context Protocol (MCP)</h2>
+    <p class="stage-tagline">The USB-C port for AI agents</p>
+    <aside class="notes">
+      MCP is an open standard (from Anthropic, now widely adopted) for connecting
+      AI agents to external systems — databases, APIs, file systems, browsers, SaaS tools.
+      Think of it as a standardised plug: any AI client that supports MCP can talk
+      to any MCP server, regardless of who built either.
+    </aside>
+  </section>
+
+  <section>
+    <h3>What Is MCP?</h3>
+    <pre class="ascii-diagram"><code>
+  Without MCP:
+  ┌─────────┐        ┌─────────┐        ┌─────────┐
+  │  Claude │──────▶│ custom  │──────▶│ GitHub  │
+  │  Code   │        │ glue    │        │  API    │
+  └─────────┘        └─────────┘        └─────────┘
+  (different glue for every tool)
+
+  With MCP:
+  ┌─────────┐        ┌─────────────────────────────┐
+  │  Claude │◀─────▶│  MCP Server (any tool)       │
+  │  Code   │  std.  │  GitHub / Postgres / Figma   │
+  └─────────┘ proto  │  Slack / Browser / Files ... │
+                     └─────────────────────────────┘
+  (one protocol, works everywhere)
+    </code></pre>
+    <aside class="notes">
+      Before MCP, every tool integration was custom glue code. You'd write a
+      Python script that calls the GitHub API and formats results for Claude.
+      Then do the same for Postgres. Then Slack. Each with different schemas,
+      auth flows, error handling.
+
+      MCP standardises this: tools expose themselves as MCP servers.
+      Claude Code (and any other MCP client) can discover and call them
+      using the same protocol. Build once, works everywhere.
+    </aside>
+  </section>
+
+  <section>
+    <h3>MCP in Claude Code</h3>
+    <pre><code class="language-bash"># Add an MCP server via CLI
+claude mcp add github-server -- npx @modelcontextprotocol/server-github
+
+# Or configure in settings.json:
+# {
+#   "mcpServers": {
+#     "github": {
+#       "command": "npx",
+#       "args": ["@modelcontextprotocol/server-github"],
+#       "env": { "GITHUB_TOKEN": "..." }
+#     },
+#     "postgres": {
+#       "command": "npx",
+#       "args": ["@modelcontextprotocol/server-postgres"],
+#       "env": { "DATABASE_URL": "..." }
+#     }
+#   }
+# }</code></pre>
+    <p class="fragment">Once added, Claude Code can call MCP tools just like built-in tools.</p>
+    <aside class="notes">
+      MCP servers appear as tools in Claude Code. After adding the GitHub server,
+      Claude can call mcp__github__list_issues, mcp__github__create_pr, etc.
+      The agent treats them exactly like the built-in Read, Write, and Bash tools.
+
+      Configuration is in settings.json (user or project level).
+      Project-level MCP config ships with the repo — all devs get the same tools.
+    </aside>
+  </section>
+
+  <section>
+    <h3>MCP Server Categories</h3>
+    <table class="tool-table">
+      <tr><th>Category</th><th>Examples</th><th>What agents gain</th></tr>
+      <tr><td><strong>Code &amp; Git</strong></td><td>GitHub, GitLab</td><td>Read PRs/issues, create branches, comment on code</td></tr>
+      <tr><td><strong>Databases</strong></td><td>Postgres, SQLite, DuckDB</td><td>Query data, generate reports, run migrations</td></tr>
+      <tr><td><strong>Browser</strong></td><td>Playwright, Puppeteer</td><td>Screenshot, click, fill forms, scrape pages</td></tr>
+      <tr><td><strong>Design</strong></td><td>Figma</td><td>Read designs, generate code from components</td></tr>
+      <tr><td><strong>Comms</strong></td><td>Slack, Linear, Notion</td><td>Post updates, create tickets, read docs</td></tr>
+      <tr><td><strong>Files</strong></td><td>Google Drive, S3</td><td>Read/write remote files without manual download</td></tr>
+      <tr><td><strong>Search</strong></td><td>Brave, Exa</td><td>Web search without leaving the agent session</td></tr>
+    </table>
+    <aside class="notes">
+      The Playwright MCP server deserves special mention — it's used in this
+      tutorial's own infrastructure for browser validation of the presentation.
+      Agents can click, screenshot, and interact with real browsers.
+
+      Figma + Claude Code is a powerful combo: an architect agent reads a Figma
+      design file via MCP and generates React components from it. No manual
+      copy-paste of design tokens or layout specs.
+
+      The full registry is at: registry.anthropic.com/mcp
+      Check it before building custom glue — there's probably already a server.
+    </aside>
+  </section>
+
+  <section>
+    <h3>MCPs + Agents = Superpowers</h3>
+    <pre><code class="language-bash"># Example: agent reads a Figma design, creates a PR
+claude "Look at the new dashboard design in Figma project XYZ.
+        Implement the summary card component as a React/TypeScript component.
+        Run the tests. Open a GitHub PR with the result."
+
+# Agent uses:
+#   mcp__figma__get_design   → reads design tokens &amp; layout
+#   Read / Write / Edit      → creates the .tsx file
+#   Bash(npm test)           → runs tests
+#   mcp__github__create_pr   → opens the pull request</code></pre>
+    <p class="callout">The agent never leaves Claude Code. Design → code → PR in one session.</p>
+    <aside class="notes">
+      This is the end state of agentic development: the agent has access to
+      all the systems it needs — design tools, code repos, CI, databases — via MCP.
+      A human describes the outcome. The agent figures out the tool calls.
+
+      The key architectural principle: MCPs give agents READ and WRITE access
+      to external systems. With great power comes great responsibility.
+      Scope MCP permissions carefully. The GitHub MCP server shouldn't have
+      write access to repos it doesn't need to touch.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Try It: Add a Browser MCP</h3>
+    <pre><code class="language-bash"># Install Playwright MCP server
+npm install -g @playwright/mcp
+
+# Add to Claude Code
+claude mcp add playwright-server -- npx @playwright/mcp
+
+# Now ask Claude to browse
+claude "Open http://localhost:8080, take a screenshot of
+        slide 1, and tell me if the title is readable."
+
+# Claude will:
+# 1. Call mcp__playwright__browser_navigate to open the URL
+# 2. Call mcp__playwright__browser_take_screenshot
+# 3. Describe what it sees</code></pre>
+    <p class="callout">This is how you validate a UI from within an agent session.</p>
+    <aside class="notes">
+      The Playwright MCP server is the same one used by this tutorial's CI.
+      After adding it, Claude Code gains: navigate, click, type, screenshot,
+      wait_for_element, and more — all as tool calls.
+
+      This is particularly powerful for QA agents: they can actually load the UI,
+      interact with it, and report results — not just lint the HTML.
+
+      Discovery: claude mcp list   (see all configured servers)
+                 claude mcp get playwright-server  (see available tools)
     </aside>
   </section>
 </section>

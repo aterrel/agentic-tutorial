@@ -149,3 +149,42 @@
   line-height: 1.5;
   max-height: 380px;
 }
+
+/* ── Tool table (appendix) ───────────────────────────────── */
+.tool-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75em;
+  margin-top: 0.5em;
+}
+
+.tool-table th {
+  background: rgba(126, 200, 227, 0.15);
+  color: #7ec8e3;
+  text-align: left;
+  padding: 0.5em 0.75em;
+  border-bottom: 1px solid rgba(126, 200, 227, 0.3);
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tool-table td {
+  padding: 0.45em 0.75em;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.tool-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tool-table tr:hover td {
+  background: rgba(255,255,255,0.04);
+}
+
+.tool-table td:first-child {
+  white-space: nowrap;
+  padding-right: 1.5em;
+}
