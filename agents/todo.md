@@ -1,6 +1,27 @@
 # agents/todo.md — agentic-workflow-tutorial Task Tracker
 
-## Sprint 2 — Polish + Browser Validation (2026-04-15 → 2026-04-29)
+## Sprint 3 — CI + Diagrams + Publishing (2026-04-16 → )
+
+### Programmer
+- [ ] [Prog] Add GitHub Actions CI for validate_slides.py (S2-05)
+- [ ] [Prog] Add `assets/img/` diagrams for multi-agent and worktree stages
+- [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
+- [ ] [Prog] Optional: publish to GitHub Pages
+
+### QA Agent
+- [ ] [QA] Accessibility audit (keyboard navigation, color contrast)
+
+### Product Manager
+- [ ] [Prod-Mgr] REQ-0004: Speaker notes quality expansion
+
+### Tech Lead
+- [!] [Tech-Lead] Sprint 3 code review (blocked — triggers at sprint end)
+
+---
+
+## Completed — Sprint 2 (2026-04-15 → 2026-04-16)
+
+## Sprint 2 — Polish + Browser Validation (2026-04-15 → 2026-04-16)
 
 ### Product Manager
 - [x] [Prod-Mgr] Create REQ-0003: Appendix Content (Tools, Skills, Harnesses, MCPs)

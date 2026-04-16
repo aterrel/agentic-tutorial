@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md — agentic-workflow-tutorial
 
-**Last Updated**: 2026-04-15 (Sprint 1 closed; Sprint 2 opened)
-**Current Sprint**: Sprint 2
-**Sprint Goal**: Polish, browser-validate, and prepare for public learner use
+**Last Updated**: 2026-04-16 (Sprint 2 closed; Sprint 3 opened)
+**Current Sprint**: Sprint 3
+**Sprint Goal**: CI pipeline and optional publishing enhancements
 
 ---
 
@@ -10,53 +10,65 @@
 
 | Area | Status | Notes |
 |------|--------|-------|
-| Requirements | 🟢 Green | REQ-0001, REQ-0002 Implemented; REQ-0003 needed for Appendix |
+| Requirements | 🟢 Green | REQ-0001, REQ-0002, REQ-0003 all Implemented |
 | Architecture | 🟢 Green | ARCH-001 Approved |
-| Implementation | 🟢 Green | All Sprint 1 content committed and TL-approved |
-| Tests / Validation | 🟡 Yellow | validate_slides.py OK; browser validation pending |
-| Documentation | 🟡 Yellow | README.md has leftover boilerplate (Sprint 2 cleanup) |
-| CI / Deployment | 🔴 Red | No CI pipeline yet (Sprint 2 backlog) |
+| Implementation | 🟢 Green | All content committed and TL-approved (Sprint 1 + 2) |
+| Tests / Validation | 🟢 Green | validate_slides.py OK + Playwright browser validation complete |
+| Documentation | 🟢 Green | README.md tutorial-specific; all stage READMEs polished |
+| CI / Deployment | 🔴 Red | No CI pipeline yet (Sprint 3 backlog) |
 
 ---
 
-## Sprint 2 Goal
+## Sprint 3 Goal
 
-**Polish, validate, and prepare for public learner use:**
-- Manual browser validation of all 61 slides (AC-1, AC-6 from REQ-0001)
-- README.md cleanup — remove starter-template boilerplate
-- REQ-0003 — formal acceptance criteria for Appendix A–D content
-- Stage 3 README — clarify pytest working directory
-- (Optional P2) GitHub Actions CI for `validate_slides.py`
+**CI, diagrams, and optional publishing:**
+- GitHub Actions CI for `validate_slides.py` (S2-05 from backlog)
+- Add `assets/img/` diagrams for multi-agent and worktree stages
+- (Optional) Export presentation to PDF via reveal.js print mode
+- (Optional) Publish to GitHub Pages
 
 ---
 
-## Sprint 2 Backlog — Pending
-
-### Documentation / Requirements
-- [ ] [Prod-Mgr] Create REQ-0003: Appendix Content (Tools, Skills, Harnesses, MCPs)
-- [ ] [Prog] Clean up README.md — remove starter-template FAQ, make tutorial-specific
+## Sprint 3 Backlog — Pending
 
 ### Implementation
-- [ ] [Prog] Add pytest working-directory note to examples/03-single-agent/README.md (S2-03)
-- [ ] [Prog] Add conftest.py or `sys.path` note so `pytest` works from any dir (S2-03 follow-up)
+- [ ] [Prog] Add GitHub Actions CI for validate_slides.py (S2-05)
+- [ ] [Prog] Add `assets/img/` diagrams for multi-agent and worktree stages
+- [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
+- [ ] [Prog] Optional: publish to GitHub Pages
 
 ### QA
-- [ ] [QA] Manual browser validation — all 61 slides (AC-1, AC-6 for REQ-0001) (S2-04)
-- [ ] [QA] Add Playwright MCP config to project for automated browser testing (S2-04 follow-up)
+- [ ] [QA] Accessibility audit (keyboard navigation, color contrast)
+
+### Documentation / Requirements
+- [ ] [Prod-Mgr] REQ-0004: Speaker notes quality expansion
 
 ### Tech Lead
-- [!] [Tech-Lead] Sprint 2 code review (blocked — triggers at sprint end)
+- [!] [Tech-Lead] Sprint 3 code review (blocked — triggers at sprint end)
 
 ---
 
 ## Sprint History
+
+### Sprint 2 — Polish + Browser Validation (2026-04-15 → 2026-04-16)
+
+**Verdict**: ✅ TL Approved — sprint closed
+
+**Delivered**:
+- README.md: replaced 175 lines of starter-template boilerplate with tutorial-specific content
+- examples/03-single-agent/README.md: added pytest working-directory note (S2-03)
+- agents/requirements/REQ-0003.md: formal AC for Appendix A–D (6 FR, 3 NFR, 9 AC)
+- QA browser validation: 50/50 slides via Playwright MCP, all 9 REQ-0003 ACs verified
+- agents/reviews/QA-browser-validation-sprint2-2026-04-16.md: full validation report
+
+**No bugs found** by Tech Lead — clean Approved verdict.
 
 ### Sprint 1 — Core Presentation + Example Directories (2026-04-15)
 
 **Verdict**: ✅ TL Conditional Approval — sprint closed
 
 **Delivered**:
-- index.html: 61-section reveal.js tutorial (5 stages + appendix A–D)
+- index.html: 50-slide reveal.js tutorial (5 stages + appendix A–D)
 - examples/01–05: all tutorial stage directories with READMEs and supporting files
 - scripts/validate_slides.py: file validator (exit 0)
 - assets/css/custom.css: theme overrides
@@ -71,12 +83,12 @@
 
 | Agent | Status | Current Task |
 |-------|--------|--------------|
-| Claude Manager | Idle | Sprint 1 complete |
-| Product Manager | Ready | Create REQ-0003 for Appendix |
-| Software Architect | Idle | ARCH-001 approved; no Sprint 2 arch work identified |
-| Programmer | Ready | README cleanup + Stage 3 pytest note |
-| QA Agent | Ready | Manual browser validation |
-| Tech Lead | Blocked | Awaiting Sprint 2 completion |
+| Claude Manager | Idle | Sprint 2 closed |
+| Product Manager | Ready | REQ-0004: Speaker notes quality |
+| Software Architect | Idle | No Sprint 3 arch work identified |
+| Programmer | Ready | GitHub Actions CI + diagrams |
+| QA Agent | Ready | Accessibility audit |
+| Tech Lead | Blocked | Awaiting Sprint 3 completion |
 
 ---
 
@@ -88,9 +100,11 @@
 | Project config | `CLAUDE.md` |
 | Sprint status | `PROJECT_STATUS.md` |
 | Task tracker | `agents/todo.md` |
-| Requirements | `agents/requirements/REQ-0001.md`, `REQ-0002.md` |
+| Requirements | `agents/requirements/REQ-0001.md`, `REQ-0002.md`, `REQ-0003.md` |
 | Architecture | `agents/architecture/ARCH-001.md` |
 | TL Sprint 1 review | `agents/reviews/code/TL-review-sprint1-2026-04-15.md` |
+| TL Sprint 2 review | `agents/reviews/code/TL-review-sprint2-2026-04-16.md` |
+| QA Sprint 2 report | `agents/reviews/QA-browser-validation-sprint2-2026-04-16.md` |
 | Sprint 1 retro | `agents/session-logs/proj-mgr/sprint-1-retro-2026-04-15.md` |
 | Agent workflow | `agents/workflow/agents.md` |
 | Templates | `agents/templates/` |
