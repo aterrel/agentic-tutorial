@@ -7,7 +7,7 @@
 - [x] [Prog] Optional: publish to GitHub Pages
 
 ### QA Agent
-- [ ] [QA] Accessibility audit (keyboard navigation, color contrast)
+- [x] [QA] Accessibility audit (keyboard navigation, color contrast)
 
 ### Product Manager
 - [x] [Prod-Mgr] REQ-0004: Speaker notes quality expansion
