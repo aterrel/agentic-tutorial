@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md — agentic-workflow-tutorial
 
-**Last Updated**: 2026-04-16 (Sprint 6 opened — Slide Quality Fixes)
-**Current Sprint**: Sprint 6 — Slide Quality Fixes
-**Sprint Goal**: Fix HTML table semantics, extract CSS modifier class, verify product name accuracy
+**Last Updated**: 2026-04-16 (Sprint 6 closed — TL Approved)
+**Current Sprint**: Maintenance / On-Demand
+**Sprint Goal**: No active sprint — all objectives met
 
 ---
 
@@ -12,28 +12,16 @@
 |------|--------|-------|
 | Requirements | 🟢 Green | REQ-0001 through REQ-0004 all Implemented |
 | Architecture | 🟢 Green | ARCH-001 Approved |
-| Implementation | 🟡 Yellow | Sprint 6 P0 fixes pending (table semantics, CSS class, product name) |
-| Tests / Validation | 🟢 Green | validate_slides.py + CI + Playwright browser validation + accessibility audit |
+| Implementation | 🟢 Green | All content committed and TL-approved (Sprints 1–6) |
+| Tests / Validation | 🟢 Green | validate_slides.py + CI + overflow checker (53/53) + accessibility audit |
 | Documentation | 🟢 Green | README, all stage READMEs, speaker notes, diagrams, CLAUDE.md /plan process |
 | CI / Deployment | 🟢 Green | GitHub Actions CI + GitHub Pages deploy workflow ready |
 
 ---
 
-## Sprint 6 — Slide Quality Fixes
+## No Active Sprint
 
-**Status**: 🟡 In Progress
-
-**Sprint Goal**: Address P0 findings from QA overflow audit: fix HTML table semantics, extract CSS modifier class, verify product name accuracy.
-
-**Sprint Backlog:**
-
-| Task | Owner | Priority | Status |
-|------|-------|----------|--------|
-| Add `<thead>`/`<tbody>` to 5 tables (h=7v1, h=7v2, h=7v4, h=9v3, h=10v3) | Programmer | P0 | Pending |
-| Move inline `gap:1em` overrides to `.two-col.compact` CSS class (h=0v2, h=0v3) | Programmer | P0 | Pending |
-| Verify / update "Gemini / Antigravity" product name on h=7v1 | Programmer | P0 | Pending |
-| Run overflow check after Programmer fixes | QA Agent | P0 | Blocked |
-| Sprint 6 code review | Tech Lead | P0 | Blocked (triggers at sprint end) |
+The project is feature-complete as of Sprint 6. All P0 and P1 objectives have been met.
 
 **Future work (on-demand):**
 - Add PDF export documentation (manual process via `?print-pdf`)
@@ -45,6 +33,16 @@
 ---
 
 ## Sprint History
+
+### Sprint 6 — Slide Quality Fixes (2026-04-16)
+
+**Verdict**: ✅ TL Approved — sprint closed
+
+**Delivered**:
+- `<thead>`/`<tbody>` added to all 5 affected tables (all 6 now consistent)
+- `.two-col.compact` CSS modifier class added; inline `gap:1em` overrides eliminated
+- "Gemini / Jules" product name update with improved speaker notes
+- QA overflow audit: 53/53 slides pass at 1920×1080 (revealjs overflow checker)
 
 ### Sprint 5 — Content Fixes + Orientation Slides (2026-04-16)
 
