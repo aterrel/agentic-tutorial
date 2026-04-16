@@ -13,7 +13,7 @@
 - [x] [Arch] ARCH-001: Overall System Architecture (created by Claude Manager — bootstrap)
 
 ### Programmer
-- [!] [Prog] Read ARCH-001 and HANDOFF-arch-to-prog-all-reqs-2026-04-15.md first (blocked — await Arch sign-off, but can begin)
+- [ ] [Prog] Read ARCH-001 and HANDOFF-arch-to-prog-all-reqs-2026-04-15.md first
 - [ ] [Prog] Create `index.html` with reveal.js CDN skeleton (single working slide)
 - [ ] [Prog] Create `slides/` directory with all 7 slide fragment files (00–05, 99)
 - [ ] [Prog] Populate slides with content: title, overview, per-stage concept + try-it slides
