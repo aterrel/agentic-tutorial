@@ -17,7 +17,7 @@
 - [x] [QA] (P2) Playwright MCP used for automated browser testing (S2-04 follow-up)
 
 ### Tech Lead
-- [ ] [Tech-Lead] Sprint 2 code review (all P0 tasks complete — unblocked)
+- [x] [Tech-Lead] Sprint 2 code review — Approved (2026-04-16)
 
 ---
 
