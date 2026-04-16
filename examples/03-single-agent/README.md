@@ -24,6 +24,11 @@ a function that parses a markdown checklist and returns the done/undone items.
 The starter code in `starter-code/` gives Claude a context to work in.
 The `task.md` defines exactly what to build and how to know when it's done.
 
+> **Note**: If you run `pytest starter-code/test_checklist.py` right now, the tests will
+> **intentionally fail** with `NotImplementedError`. That's the point — the starter code
+> is a stub. Your job (via Claude Code in Step 3) is to implement it. The tests tell you
+> when you're done.
+
 ## Step-by-Step Instructions
 
 ### Step 1: Read the task document

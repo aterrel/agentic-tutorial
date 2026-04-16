@@ -35,7 +35,7 @@
 - [x] [Prog] Add Appendix A–D to index.html (Tools, Skills, Harnesses, MCPs) — bf0668d
 
 ### Tech Lead
-- [ ] [Tech-Lead] Sprint 1 code review (all P0 tasks done — activating now)
+- [x] [Tech-Lead] Sprint 1 code review — Conditional Approval (BUG-001 fixed in-session)
 
 ---
 
