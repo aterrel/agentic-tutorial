@@ -11,7 +11,7 @@
 - [x] [QA] Run overflow check after Programmer fixes — PASS, 53/53 slides
 
 ### Tech Lead
-- [!] [Tech-Lead] Sprint 6 code review (blocked — triggers at sprint end)
+- [x] [Tech-Lead] Sprint 6 code review — Approved (2026-04-16)
 
 ---
 
