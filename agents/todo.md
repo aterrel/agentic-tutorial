@@ -1,63 +1,71 @@
 # agents/todo.md — agentic-workflow-tutorial Task Tracker
 
-## Sprint 1 — Core Presentation + Example Directories (2026-04-15 → 2026-04-29)
+## Sprint 2 — Polish + Browser Validation (2026-04-15 → 2026-04-29)
 
 ### Product Manager
-- [x] [Prod-Mgr] Review and refine REQ-0001: Interactive Presentation
-- [x] [Prod-Mgr] Review and refine REQ-0002: Tutorial Example Stage Directories
-- [x] [Prod-Mgr] Confirm slide stage count and naming with user (5 stages confirmed)
+- [ ] [Prod-Mgr] Create REQ-0003: Appendix Content (Tools, Skills, Harnesses, MCPs)
 
 ### Software Architect
-- [x] [Arch] Review ARCH-001 and sign off
-- [ ] [Arch] Create ARCH-002: Slide Content Structure (if Programmer encounters complexity)
-- [x] [Arch] ARCH-001: Overall System Architecture (created by Claude Manager — bootstrap)
+- (No Sprint 2 arch tasks identified — ARCH-001 covers static site fully)
 
 ### Programmer
-- [x] [Prog] Read ARCH-001 and HANDOFF-arch-to-prog-all-reqs-2026-04-15.md first
-- [x] [Prog] Create `index.html` with reveal.js CDN skeleton (single working slide)
-- [x] [Prog] Create slides inline in index.html with all stage sections (00–05 + conclusion)
-- [x] [Prog] Populate slides with content: title, overview, per-stage concept + try-it slides
-- [x] [Prog] Create `examples/01-prompting/` — README.md + prompts/01-basic-ask.md + 02-iterate.md
-- [x] [Prog] Create `examples/02-specification/` — README.md + PROJECT.md.starter + CLAUDE.md.starter
-- [x] [Prog] Create `examples/03-single-agent/` — README.md + task.md + starter-code/
-- [x] [Prog] Create `examples/04-multi-agent/` — README.md + CLAUDE.md
-- [x] [Prog] Create `examples/05-worktrees/` — README.md + setup.sh
-- [x] [Prog] Create `assets/css/custom.css` and `assets/img/` placeholder
-- [x] [Prog] Create `scripts/validate_slides.py` (stdlib only, exits 0 — confirmed)
-- [x] [Prog] Create root `README.md` with setup instructions (http.server note)
+- [ ] [Prog] Clean up README.md — remove starter-template boilerplate (S2-01)
+- [ ] [Prog] Add pytest working-directory note to examples/03-single-agent/README.md (S2-03)
 
 ### QA Agent
-- [x] [QA] Write test plan for REQ-0001 (presentation navigation and display) → TP-REQ-0001.md
-- [x] [QA] Write test plan for REQ-0002 (example directory completeness) → TP-REQ-0002.md
-- [ ] [QA] Manual browser validation of all slides (http.server running — unblocked)
-- [ ] [QA] Follow each examples/NN-*/README.md end-to-end (future session)
-- [x] [QA] Run `python scripts/validate_slides.py` — exit 0 confirmed (21 paths)
-- [x] [Prog] Add Appendix A–D to index.html (Tools, Skills, Harnesses, MCPs) — bf0668d
+- [ ] [QA] Manual browser validation — all 61 slides, AC-1 and AC-6 from REQ-0001 (S2-04)
+- [ ] [QA] (P2) Configure Playwright MCP for automated browser testing (S2-04 follow-up)
 
 ### Tech Lead
-- [x] [Tech-Lead] Sprint 1 code review — Conditional Approval (BUG-001 fixed in-session)
+- [!] [Tech-Lead] Sprint 2 code review (blocked — triggers at sprint end)
 
 ---
 
 ## Backlog (Future Sprints)
 
-- [ ] [Prod-Mgr] REQ-0003: Speaker notes quality review and expansion
+- [ ] [Prog] Add GitHub Actions CI for validate_slides.py (S2-05)
 - [ ] [Prog] Add `assets/img/` diagrams for multi-agent and worktree stages
-- [ ] [Prog] Add GitHub Actions workflow to validate examples on PR
 - [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
 - [ ] [Prog] Optional: publish to GitHub Pages
 - [ ] [QA] Accessibility audit (keyboard navigation, color contrast)
+- [ ] [Prod-Mgr] REQ-0004: Speaker notes quality expansion
 
 ---
 
-## Completed (Sprint 0 — Bootstrap)
+## Completed — Sprint 1 (2026-04-15)
 
-- [x] [Claude-Mgr] Bootstrap initialization complete
-- [x] [Claude-Mgr] CLAUDE.md generated from PROJECT.md
-- [x] [Claude-Mgr] PROJECT_STATUS.md created (Sprint 1 defined)
-- [x] [Claude-Mgr] agents/todo.md created (this file)
-- [x] [Claude-Mgr] REQ-0001: Interactive Presentation created
-- [x] [Claude-Mgr] REQ-0002: Tutorial Example Stage Directories created
-- [x] [Claude-Mgr] ARCH-001: Overall System Architecture created
-- [x] [Claude-Mgr] HANDOFF-arch-to-prog-all-reqs-2026-04-15.md created
-- [x] [Claude-Mgr] Session log 2026-04-15-001.md created
+### Product Manager
+- [x] [Prod-Mgr] Review and refine REQ-0001: Interactive Presentation
+- [x] [Prod-Mgr] Review and refine REQ-0002: Tutorial Example Stage Directories
+- [x] [Prod-Mgr] Confirm slide stage count and naming (5 stages confirmed)
+
+### Software Architect
+- [x] [Arch] ARCH-001: Overall System Architecture (bootstrap)
+- [x] [Arch] Review ARCH-001 and sign off
+
+### Programmer
+- [x] [Prog] Read ARCH-001 + handoff
+- [x] [Prog] Create index.html — reveal.js presentation (61 sections, 50 speaker notes)
+- [x] [Prog] Populate slides: title, 5 stages, conclusion, Appendix A–D
+- [x] [Prog] Create examples/01-prompting/ — README + 2 prompt files
+- [x] [Prog] Create examples/02-specification/ — README + PROJECT.md.starter + CLAUDE.md.starter
+- [x] [Prog] Create examples/03-single-agent/ — README + task.md + stub + 7 tests
+- [x] [Prog] Create examples/04-multi-agent/ — README + CLAUDE.md (2 agent roles)
+- [x] [Prog] Create examples/05-worktrees/ — README + setup.sh
+- [x] [Prog] Create assets/css/custom.css + assets/img/ placeholder
+- [x] [Prog] Create scripts/validate_slides.py (exit 0 confirmed, 21 paths)
+- [x] [Prog] Update README.md with tutorial quickstart
+
+### QA Agent
+- [x] [QA] Write test plan TP-REQ-0001 (14 test cases, presentation)
+- [x] [QA] Write test plan TP-REQ-0002 (11 test cases, example dirs)
+- [x] [QA] Run validate_slides.py — exit 0 (21/21 paths)
+
+### Tech Lead
+- [x] [Tech-Lead] Sprint 1 code review — Conditional Approval (BUG-001 fixed in-session)
+
+## Completed — Sprint 0 (Bootstrap)
+
+- [x] [Claude-Mgr] Bootstrap initialization, CLAUDE.md, PROJECT_STATUS.md, todo.md
+- [x] [Claude-Mgr] REQ-0001, REQ-0002, ARCH-001
+- [x] [Claude-Mgr] HANDOFF-arch-to-prog, session log
