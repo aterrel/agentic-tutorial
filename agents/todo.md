@@ -13,11 +13,11 @@
 - [x] [Prog] Add pytest working-directory note to examples/03-single-agent/README.md (S2-03)
 
 ### QA Agent
-- [ ] [QA] Manual browser validation — all 61 slides, AC-1 and AC-6 from REQ-0001 (S2-04)
-- [ ] [QA] (P2) Configure Playwright MCP for automated browser testing (S2-04 follow-up)
+- [x] [QA] Manual browser validation — all 50 slides, AC-1 and AC-6 from REQ-0001 (S2-04)
+- [x] [QA] (P2) Playwright MCP used for automated browser testing (S2-04 follow-up)
 
 ### Tech Lead
-- [!] [Tech-Lead] Sprint 2 code review (blocked — triggers at sprint end)
+- [ ] [Tech-Lead] Sprint 2 code review (all P0 tasks complete — unblocked)
 
 ---
 
