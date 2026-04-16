@@ -1,17 +1,28 @@
 # agents/todo.md — agentic-workflow-tutorial Task Tracker
 
-## Sprint 3 — CI + Content + Diagrams (2026-04-16 → )
+## Sprint 4 — Publishing + Quality (2026-04-16 → )
 
 ### Programmer
-- [x] [Prog] Add intro slide on key points from Michael Feathers' "Working Effectively with Legacy Code"
-- [x] [Prog] Add GitHub Actions CI for validate_slides.py (S2-05)
-- [x] [Prog] Add `assets/img/` diagrams for multi-agent and worktree stages
+- [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
+- [ ] [Prog] Optional: publish to GitHub Pages
 
 ### QA Agent
 - [ ] [QA] Accessibility audit (keyboard navigation, color contrast)
 
 ### Product Manager
 - [ ] [Prod-Mgr] REQ-0004: Speaker notes quality expansion
+
+### Tech Lead
+- [!] [Tech-Lead] Sprint 4 code review (blocked — triggers at sprint end)
+
+---
+
+## Completed — Sprint 3 (2026-04-16)
+
+### Programmer
+- [x] [Prog] Add intro slide on key points from Michael Feathers' "Working Effectively with Legacy Code"
+- [x] [Prog] Add GitHub Actions CI for validate_slides.py (S2-05)
+- [x] [Prog] Add `assets/img/` diagrams for multi-agent and worktree stages
 
 ### Tech Lead
 - [x] [Tech-Lead] Sprint 3 code review — Approved (2026-04-16)
