@@ -1,10 +1,10 @@
 # ARCH-001: Overall System Architecture — agentic-workflow-tutorial
 
-**Status**: Draft
+**Status**: Approved
 **Created**: 2026-04-15
 **Author**: Software Architect (Claude Manager — bootstrap)
 **REQ Reference**: REQ-0001, REQ-0002
-**Approved By**: Pending
+**Approved By**: Tech Lead (Sprint 1 bootstrap review, 2026-04-15)
 
 ---
 

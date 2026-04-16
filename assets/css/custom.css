@@ -1,0 +1,151 @@
+/* Agentic Workflow Tutorial — reveal.js theme overrides */
+
+/* ── Typography ─────────────────────────────────────────── */
+.reveal h1 {
+  font-size: 2.2em;
+  letter-spacing: -0.02em;
+}
+
+.reveal h2 {
+  font-size: 1.7em;
+}
+
+.reveal h3 {
+  font-size: 1.3em;
+  color: #7ec8e3;
+}
+
+.reveal h4 {
+  font-size: 1.05em;
+  color: #a8d8ea;
+  margin-bottom: 0.5em;
+}
+
+/* ── Slide decorations ───────────────────────────────────── */
+.subtitle {
+  font-size: 1.15em;
+  color: #aaa;
+  margin-top: 0.3em;
+}
+
+.byline {
+  font-size: 0.75em;
+  color: #666;
+  margin-top: 1.5em;
+}
+
+.byline a {
+  color: #7ec8e3;
+}
+
+.stage-badge {
+  display: inline-block;
+  background: #2a6596;
+  color: #fff;
+  font-size: 0.65em;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25em 0.75em;
+  border-radius: 3px;
+  margin-bottom: 0.4em;
+}
+
+.stage-tagline {
+  font-size: 1em;
+  color: #aaa;
+  font-style: italic;
+  margin-top: 0.2em;
+}
+
+/* ── Callout boxes ───────────────────────────────────────── */
+.callout {
+  background: rgba(126, 200, 227, 0.12);
+  border-left: 4px solid #7ec8e3;
+  padding: 0.6em 1em;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.85em;
+  margin-top: 1em;
+}
+
+.warn {
+  color: #f0a500;
+}
+
+/* ── Two-column layout ───────────────────────────────────── */
+.two-col {
+  display: flex;
+  gap: 2em;
+  text-align: left;
+}
+
+.two-col > div {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  padding: 1em;
+  border-radius: 6px;
+}
+
+.two-col ul {
+  font-size: 0.82em;
+  margin-top: 0.4em;
+}
+
+.two-col em {
+  font-size: 0.78em;
+  color: #888;
+}
+
+/* ── Agent grid ──────────────────────────────────────────── */
+.agent-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  justify-content: center;
+  margin: 1em 0;
+}
+
+.agent-card {
+  background: rgba(126, 200, 227, 0.1);
+  border: 1px solid rgba(126, 200, 227, 0.3);
+  border-radius: 6px;
+  padding: 0.8em 1.2em;
+  font-size: 0.85em;
+  text-align: center;
+  min-width: 100px;
+}
+
+/* ── Stage list ──────────────────────────────────────────── */
+.stage-list {
+  text-align: left;
+  list-style: none;
+  padding: 0;
+}
+
+.stage-list li {
+  padding: 0.35em 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.9em;
+}
+
+.stage-list li:last-child {
+  border-bottom: none;
+}
+
+/* ── ASCII diagram ───────────────────────────────────────── */
+.ascii-diagram code {
+  font-size: 0.65em;
+  line-height: 1.4;
+}
+
+/* ── Code blocks ─────────────────────────────────────────── */
+.reveal pre {
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.reveal pre code {
+  font-size: 0.72em;
+  line-height: 1.5;
+  max-height: 380px;
+}

@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Agentic Workflow Tutorial</title>
+  <meta name="description" content="A tutorial walking through agentic AI workflows — from basic prompting to multi-agent orchestration with GitHub worktrees">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/moon.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 0 — Title & Overview
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <h1>Agentic Workflow Tutorial</h1>
+    <p class="subtitle">From prompting to full multi-agent orchestration</p>
+    <p class="byline">Built with Claude Code · <a href="https://github.com/aterrel/agentic-tutorial">github.com/aterrel/agentic-tutorial</a></p>
+    <aside class="notes">
+      Welcome! This tutorial walks through five progressive stages of working with AI agents.
+      Each stage builds on the previous. By the end you'll know how to orchestrate multiple
+      Claude Code agents running in parallel across GitHub worktrees.
+
+      Navigation: arrow keys to move between slides. Press S to open speaker notes.
+      Press O for an overview of all slides.
+    </aside>
+  </section>
+
+  <section>
+    <h2>The Five Stages</h2>
+    <ol class="stage-list">
+      <li><strong>Prompting</strong> — ad-hoc questions and one-shot tasks</li>
+      <li><strong>Specification</strong> — PROJECT.md + CLAUDE.md before coding</li>
+      <li><strong>Single Agent</strong> — Claude Code with full context and autonomy</li>
+      <li><strong>Multi-Agent</strong> — sub-agents and orchestration</li>
+      <li><strong>Worktrees</strong> — parallel agents on isolated branches</li>
+    </ol>
+    <aside class="notes">
+      Each stage is a force multiplier on the previous. A skilled prompter is 2x faster.
+      Specification-driven work is 4x faster and produces fewer surprises. Full multi-agent
+      orchestration with worktrees can let one developer do the work of a team.
+
+      The goal is not to automate away thinking — it's to automate away toil so you
+      can focus on the hard problems.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Prerequisites</h2>
+    <ul>
+      <li>Claude Code CLI installed (<code>npm install -g @anthropic-ai/claude-code</code>)</li>
+      <li>Git ≥ 2.5 (for worktrees in Stage 5)</li>
+      <li>Python 3 (for the local dev server)</li>
+      <li>A modern browser</li>
+    </ul>
+    <p class="callout">Start the server: <code>python -m http.server 8080</code></p>
+    <aside class="notes">
+      The only hard dependency is Claude Code. Git and Python 3 are pre-installed on
+      Mac and most Linux systems.
+
+      If you're viewing this presentation, you already have the server running — good!
+      The file:// protocol breaks some browser security policies that reveal.js relies on.
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 1 — Stage 1: Prompting
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Stage 1</div>
+    <h2>Prompting</h2>
+    <p class="stage-tagline">The fastest path from question to answer</p>
+    <aside class="notes">
+      Stage 1 is where everyone starts. You have a question, a bug, or a task.
+      You type it to Claude. You get an answer. It feels like a smart search engine.
+      That's fine — but it leaves most of the value on the table.
+    </aside>
+  </section>
+
+  <section>
+    <h3>What Is It?</h3>
+    <p>Ad-hoc, conversational use of Claude Code for one-off questions and tasks.</p>
+    <pre><code class="language-bash"># Classic prompting
+$ claude "What's wrong with this Python function?"
+$ claude "Write me a regex that matches ISO dates"
+$ claude "Explain what this SQL query does"</code></pre>
+    <p class="fragment">Works great for: debugging, explanations, quick scripts.</p>
+    <p class="fragment warn">Breaks down when: context is large, task is multi-step, output needs testing.</p>
+    <aside class="notes">
+      Prompting is effective when:
+      - The task fits in one message
+      - You can evaluate the answer yourself quickly
+      - You don't need the result to integrate with a larger codebase
+
+      It breaks down when the task requires reading many files, making coordinated changes,
+      or when you need Claude to remember context across sessions.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Key Techniques</h3>
+    <ul>
+      <li><strong>Be specific</strong> — "Fix the null check" beats "Fix the bug"</li>
+      <li><strong>Provide context</strong> — paste the relevant code, error, or schema</li>
+      <li><strong>Ask for reasoning</strong> — "Explain why" surfaces assumptions</li>
+      <li><strong>Iterate</strong> — treat the first answer as a draft, not a final</li>
+    </ul>
+    <aside class="notes">
+      The biggest mistake beginners make is asking vague questions and accepting the first answer.
+      Claude Code can read files, run commands, and search the codebase — use those capabilities.
+      A prompt like "look at src/auth.py and tell me why the login is failing" is far more
+      effective than pasting 200 lines of code into the chat.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Try It</h3>
+    <p>Open the Stage 1 example directory:</p>
+    <pre><code class="language-bash">cd examples/01-prompting
+cat README.md</code></pre>
+    <p>You'll find sample prompts to try, and guidance on how to iterate effectively.</p>
+    <aside class="notes">
+      The examples/01-prompting directory contains:
+      - prompts/01-basic-ask.md — a starter prompt to paste into Claude Code
+      - prompts/02-iterate.md — how to build on the first answer
+      - README.md — step-by-step walkthrough
+
+      Estimated time: 10–15 minutes.
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 2 — Stage 2: Specification
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Stage 2</div>
+    <h2>Specification</h2>
+    <p class="stage-tagline">Write the brief before writing the code</p>
+    <aside class="notes">
+      The jump from Stage 1 to Stage 2 is the biggest conceptual leap in this tutorial.
+      Instead of asking Claude to do a task, you first write down what you want to build —
+      in plain language — and then hand that document to Claude.
+
+      This changes Claude from a smart search engine into a contractor who has read your spec.
+    </aside>
+  </section>
+
+  <section>
+    <h3>The Problem With Pure Prompting</h3>
+    <ul>
+      <li>Context resets every session</li>
+      <li>Claude doesn't know your standards, stack, or conventions</li>
+      <li>Each session starts from zero — you re-explain everything</li>
+      <li>Hard to coordinate multiple AI sessions on the same codebase</li>
+    </ul>
+    <p class="fragment callout">Solution: write it down once, reference it everywhere.</p>
+    <aside class="notes">
+      The core insight: Claude is not a single persistent entity. Each session is fresh.
+      If you want consistent behavior across sessions, you need a persistent document
+      that defines what "consistent" means.
+
+      This is what CLAUDE.md does — it's the standing brief for every Claude session
+      on this project.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Two Key Documents</h3>
+    <div class="two-col">
+      <div>
+        <h4>PROJECT.md</h4>
+        <p>What you're building and why.</p>
+        <ul>
+          <li>Vision</li>
+          <li>Objectives</li>
+          <li>Tech stack</li>
+          <li>Constraints</li>
+        </ul>
+        <p><em>You write this. Claude reads it.</em></p>
+      </div>
+      <div>
+        <h4>CLAUDE.md</h4>
+        <p>How to work on this codebase.</p>
+        <ul>
+          <li>Architecture overview</li>
+          <li>Dev commands</li>
+          <li>Conventions &amp; standards</li>
+          <li>What not to do</li>
+        </ul>
+        <p><em>Claude generates this from PROJECT.md.</em></p>
+      </div>
+    </div>
+    <aside class="notes">
+      PROJECT.md is the product brief. You write it in plain language.
+      CLAUDE.md is the developer onboarding guide. Claude can generate an initial
+      version from PROJECT.md using /bootstrap — and then you refine it.
+
+      Every Claude Code session in your project loads CLAUDE.md automatically.
+      It's checked into git, so all team members (human and AI) share the same context.
+    </aside>
+  </section>
+
+  <section>
+    <h3>The Workflow</h3>
+    <pre><code class="language-bash"># 1. Fill in PROJECT.md
+$EDITOR PROJECT.md
+
+# 2. Bootstrap: generate CLAUDE.md, REQs, architecture docs
+claude /bootstrap
+
+# 3. Every subsequent session loads CLAUDE.md automatically
+claude "implement the login service"
+# Claude now knows your stack, standards, and architecture</code></pre>
+    <aside class="notes">
+      The /bootstrap command is the bridge between Stage 2 and Stage 3.
+      It reads PROJECT.md and generates:
+      - CLAUDE.md (project guide)
+      - Requirement documents (REQ-NNNN.md)
+      - Architecture documents (ARCH-NNN.md)
+      - Sprint backlog (agents/todo.md)
+
+      You only run /bootstrap once. After that, every Claude session inherits all this context.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Try It</h3>
+    <p>Open the Stage 2 example directory:</p>
+    <pre><code class="language-bash">cd examples/02-specification
+cat README.md</code></pre>
+    <p>You'll fill in a <code>PROJECT.md</code> and watch Claude generate a complete project brief.</p>
+    <aside class="notes">
+      The examples/02-specification directory contains:
+      - PROJECT.md.starter — a partially-filled PROJECT.md for you to complete
+      - CLAUDE.md.starter — what a generated CLAUDE.md looks like
+      - README.md — step-by-step walkthrough
+
+      Estimated time: 15–20 minutes.
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 3 — Stage 3: Single Agent
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Stage 3</div>
+    <h2>Single Agent</h2>
+    <p class="stage-tagline">Give Claude a task and let it run</p>
+    <aside class="notes">
+      Stage 3 is where Claude Code becomes a real development partner rather than a
+      question-answering tool. You give it a well-defined task, enough context, and
+      let it work autonomously — reading files, writing code, running tests.
+    </aside>
+  </section>
+
+  <section>
+    <h3>What Changes?</h3>
+    <ul>
+      <li>Claude reads your entire codebase, not just what you paste</li>
+      <li>Claude runs commands: tests, linters, build scripts</li>
+      <li>Claude iterates on its own output until tests pass</li>
+      <li>You review the diff, not the chat transcript</li>
+    </ul>
+    <pre><code class="language-bash"># Instead of this:
+claude "write me a function to validate email addresses"
+
+# Do this:
+claude "implement the email validation service described in REQ-0003.
+        read agents/requirements/REQ-0003.md and ARCH-001.md first.
+        write tests. run them. don't commit until they pass."</code></pre>
+    <aside class="notes">
+      The key insight: Claude Code has tools — Read, Grep, Glob, Edit, Write, Bash.
+      These let it navigate your codebase like a developer, not just generate text.
+
+      A well-prompted single agent session can implement an entire feature:
+      reading the spec, understanding the existing code, writing implementation and tests,
+      running the tests, fixing failures, and creating a clean commit.
+    </aside>
+  </section>
+
+  <section>
+    <h3>The Task Document Pattern</h3>
+    <pre><code class="language-markdown"># task.md — Implement Email Validation Service
+
+## Context
+Read `agents/requirements/REQ-0003.md` and `agents/architecture/ARCH-001.md`.
+The existing User model is in `src/models/user.py`.
+
+## Your Task
+1. Create `src/services/email_validator.py` implementing the EmailValidator class
+2. Write tests in `tests/test_email_validator.py`
+3. Run `pytest tests/test_email_validator.py` — all tests must pass
+4. Do not modify any existing files outside src/services/ and tests/
+
+## Done When
+- [ ] All acceptance criteria in REQ-0003 pass
+- [ ] `pytest` exits 0
+- [ ] No regressions in existing tests</code></pre>
+    <aside class="notes">
+      The task.md pattern is the most important technique in Stage 3.
+      Instead of a one-line prompt, write a structured task document that:
+      - Points Claude to the right context files
+      - Lists explicit deliverables
+      - Defines "done" with checkboxes Claude can verify
+
+      Then run: claude "read task.md and execute it"
+    </aside>
+  </section>
+
+  <section>
+    <h3>Try It</h3>
+    <p>Open the Stage 3 example directory:</p>
+    <pre><code class="language-bash">cd examples/03-single-agent
+cat README.md</code></pre>
+    <p>You'll give Claude Code a <code>task.md</code> and watch it implement a small feature end-to-end.</p>
+    <aside class="notes">
+      The examples/03-single-agent directory contains:
+      - task.md — a real task document for Claude to execute
+      - starter-code/ — minimal code for Claude to build on
+      - README.md — what to watch for and how to evaluate the output
+
+      Estimated time: 20–30 minutes (including watching Claude work).
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 4 — Stage 4: Multi-Agent
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Stage 4</div>
+    <h2>Multi-Agent Orchestration</h2>
+    <p class="stage-tagline">One agent coordinates many</p>
+    <aside class="notes">
+      Stage 4 introduces orchestration: one "manager" agent that breaks work into pieces
+      and delegates each piece to a specialized sub-agent. This is the foundation of
+      the workflow this tutorial itself uses — what you're watching was built this way.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Why Multiple Agents?</h3>
+    <ul>
+      <li>Context limits: a single session can't hold the whole codebase</li>
+      <li>Specialization: a QA agent has different instructions than a Programmer agent</li>
+      <li>Parallelism: multiple agents can work on independent tasks simultaneously</li>
+      <li>Checkpointing: each agent's work is reviewed before the next begins</li>
+    </ul>
+    <aside class="notes">
+      A single Claude Code session has a context window. Large codebases exceed it.
+      But more importantly, different tasks require different mindsets and instructions.
+      A code reviewer should be skeptical. A programmer should be decisive.
+      You can encode these different personalities in different CLAUDE.md files or
+      system prompts — and activate the right one for each task.
+    </aside>
+  </section>
+
+  <section>
+    <h3>The Agent Tool</h3>
+    <pre><code class="language-python"># In a Claude Code session, the Agent tool spawns sub-agents:
+
+Agent({
+  "subagent_type": "general-purpose",
+  "description": "Implement REQ-0003 email validator",
+  "prompt": """
+    Read agents/requirements/REQ-0003.md and ARCH-001.md.
+    Implement src/services/email_validator.py.
+    Write and run tests. Commit when passing.
+  """
+})</code></pre>
+    <p class="fragment">The manager waits for results, reviews them, and decides what to do next.</p>
+    <aside class="notes">
+      The Agent tool is built into Claude Code. The manager agent runs in the main session.
+      It spawns sub-agents for specific tasks and receives their results.
+
+      This tutorial's /bootstrap and /go commands are themselves orchestrators:
+      they spin up Product Manager, Architect, Programmer, QA, and Tech Lead agents
+      in sequence, each reading the handoffs from the previous agent.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Agent Roles in This Tutorial</h3>
+    <div class="agent-grid">
+      <div class="agent-card">📋 <strong>Prod Mgr</strong><br>Requirements</div>
+      <div class="agent-card">🏛 <strong>Architect</strong><br>Design docs</div>
+      <div class="agent-card">💻 <strong>Programmer</strong><br>Implementation</div>
+      <div class="agent-card">🔬 <strong>QA Agent</strong><br>Test plans</div>
+      <div class="agent-card">👀 <strong>Tech Lead</strong><br>Code review</div>
+    </div>
+    <p class="fragment">Handoffs: REQ → ARCH → code → tests → review</p>
+    <aside class="notes">
+      This tutorial uses five agent roles defined in agents/workflow/agents.md.
+      Each agent has a specific job, a specific set of inputs (REQ docs, ARCH docs, code),
+      and a specific set of outputs (documents, code, reviews).
+
+      The /go command activates these agents in sequence for each sprint.
+      Agents communicate via handoff documents in agents/handoffs/.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Try It</h3>
+    <p>Open the Stage 4 example directory:</p>
+    <pre><code class="language-bash">cd examples/04-multi-agent
+cat README.md</code></pre>
+    <p>You'll orchestrate two specialized agents: one writes code, one reviews it.</p>
+    <aside class="notes">
+      The examples/04-multi-agent directory contains:
+      - CLAUDE.md — defines the orchestration pattern
+      - README.md — how to activate each agent role
+
+      Estimated time: 30–45 minutes.
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 5 — Stage 5: GitHub Worktrees
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <div class="stage-badge">Stage 5</div>
+    <h2>GitHub Worktrees</h2>
+    <p class="stage-tagline">Parallel agents on isolated branches</p>
+    <aside class="notes">
+      Stage 5 is the most powerful pattern: running multiple Claude Code agents
+      simultaneously, each on their own git worktree. They can't interfere with each other,
+      their changes are isolated, and you merge the results like you would merge PRs from
+      two developers working on different features.
+    </aside>
+  </section>
+
+  <section>
+    <h3>The Problem With Sequential Agents</h3>
+    <ul>
+      <li>Programmer finishes → QA starts → Tech Lead starts → slow</li>
+      <li>Some tasks are truly independent and can run in parallel</li>
+      <li>But running two agents in the same working directory causes conflicts</li>
+    </ul>
+    <p class="fragment callout">Git worktrees: same repo, different directories, different branches.</p>
+    <aside class="notes">
+      A git worktree is a separate checkout of the same repository in a different directory.
+      Each worktree has its own working files and its own branch, but they share the same
+      git history and object store.
+
+      This means two Claude Code agents can run simultaneously, each in their own worktree,
+      without stomping on each other's changes.
+    </aside>
+  </section>
+
+  <section>
+    <h3>How It Works</h3>
+    <pre><code class="language-bash"># Create two worktrees for parallel work
+git worktree add ../project-feature-a feature/auth-service
+git worktree add ../project-feature-b feature/email-service
+
+# Terminal 1: Agent A works on auth
+cd ../project-feature-a
+claude "implement the auth service per REQ-0002"
+
+# Terminal 2: Agent B works on email (simultaneously)
+cd ../project-feature-b
+claude "implement the email service per REQ-0003"
+
+# When both finish:
+git checkout main
+git merge feature/auth-service
+git merge feature/email-service</code></pre>
+    <aside class="notes">
+      Each agent runs in isolation. Agent A's edits to src/auth.py don't affect
+      Agent B's working directory. When both are done, you review two clean diffs
+      and merge them like any other PR workflow.
+
+      The real power: while Agent A is running tests (slow!), Agent B is already
+      implementing the next feature. Total wall-clock time drops dramatically.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Architecture: Parallel Execution</h3>
+    <pre class="ascii-diagram"><code>
+  ┌─────────────────────────────────────────────┐
+  │             git repository (shared)          │
+  │                  main branch                 │
+  └──────────────┬───────────────────────────────┘
+                 │  git worktree add
+       ┌─────────┴─────────┐
+       │                   │
+  ┌────▼────┐         ┌────▼────┐
+  │worktree │         │worktree │
+  │feature/a│         │feature/b│
+  └────┬────┘         └────┬────┘
+       │                   │
+  ┌────▼────┐         ┌────▼────┐
+  │ Claude  │         │ Claude  │
+  │ Agent A │         │ Agent B │
+  │(session)│         │(session)│
+  └─────────┘         └─────────┘
+       │  parallel work    │
+       └──────────┬────────┘
+                  │  git merge
+            ┌─────▼─────┐
+            │    main   │
+            │  (merged) │
+            └───────────┘
+    </code></pre>
+    <aside class="notes">
+      This diagram shows the key insight: two Claude Code sessions run in two
+      worktrees simultaneously. They share the git object store (efficient!) but
+      have completely isolated working directories (safe!).
+
+      The orchestrating agent — your terminal session or a manager Claude — can
+      watch both and decide when to merge. You can also run the /go command with
+      worktree isolation enabled: each sub-agent gets its own worktree automatically.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Try It</h3>
+    <p>Open the Stage 5 example directory:</p>
+    <pre><code class="language-bash">cd examples/05-worktrees
+cat README.md</code></pre>
+    <p>You'll create two worktrees and run two Claude Code agents in parallel, then merge their work.</p>
+    <aside class="notes">
+      The examples/05-worktrees directory contains:
+      - README.md — step-by-step commands for the entire workflow
+      - setup.sh — optional automation for worktree creation
+
+      Estimated time: 30–45 minutes.
+
+      Prerequisite: git >= 2.5 (worktree support). Check with: git --version
+    </aside>
+  </section>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION 6 — Conclusion
+     ════════════════════════════════════════════════════ -->
+<section>
+  <section>
+    <h2>What You've Learned</h2>
+    <ol class="stage-list">
+      <li>✅ <strong>Prompting</strong> — effective ad-hoc use of Claude Code</li>
+      <li>✅ <strong>Specification</strong> — PROJECT.md + CLAUDE.md as persistent context</li>
+      <li>✅ <strong>Single Agent</strong> — task.md pattern for autonomous implementation</li>
+      <li>✅ <strong>Multi-Agent</strong> — orchestration with specialized roles</li>
+      <li>✅ <strong>Worktrees</strong> — parallel agents on isolated branches</li>
+    </ol>
+    <aside class="notes">
+      Each stage is a genuine productivity multiplier. You don't have to adopt all five
+      at once. Start with Stage 2 (write a CLAUDE.md for your project). That alone
+      will pay for the time you spent on this tutorial.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Next Steps</h2>
+    <ul>
+      <li>Run <code>/bootstrap</code> on your own project</li>
+      <li>Add a <code>CLAUDE.md</code> to an existing repo</li>
+      <li>Try the <code>/go</code> sprint loop on a real feature</li>
+      <li>Experiment with worktrees for your next parallel workstream</li>
+    </ul>
+    <p class="callout">This presentation itself was built with the workflow it teaches.</p>
+    <aside class="notes">
+      The best way to learn is to apply it immediately. Pick your current project.
+      Write a PROJECT.md. Run /bootstrap. Let /go drive your next sprint.
+
+      The agents/workflow/ directory in this tutorial's repo contains the full
+      workflow definitions — feel free to copy and adapt them for your project.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Resources</h2>
+    <ul>
+      <li><a href="https://docs.anthropic.com/claude-code">Claude Code Documentation</a></li>
+      <li><a href="https://github.com/aterrel/agentic-tutorial">Tutorial source code &amp; examples</a></li>
+      <li><a href="https://revealjs.com">reveal.js (this presentation framework)</a></li>
+    </ul>
+    <p class="callout">Questions? Issues? Open a GitHub issue or run <code>claude "help me with X"</code>.</p>
+    <aside class="notes">
+      The tutorial source is open — fork it, adapt it, submit PRs.
+      The workflow/ documents are the most reusable part: copy agents/workflow/ into
+      any project and you have the full multi-agent system.
+    </aside>
+  </section>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    overview: true,
+    transition: 'slide',
+    transitionSpeed: 'fast',
+    plugins: [ RevealNotes, RevealHighlight ]
+  });
+</script>
+</body>
+</html>

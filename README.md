@@ -1,24 +1,65 @@
-# Agentic Project Starter
+# Agentic Workflow Tutorial
 
-A ready-to-use multi-agent development workflow for software projects.
-Fill in one file. Run one command. Start building with a coordinated team of AI agents.
+An interactive tutorial that walks developers through five stages of working with AI agents —
+from basic prompting to full multi-agent orchestration with GitHub worktrees.
+
+## Quickstart
+
+```bash
+# Start the local server (required — file:// breaks reveal.js)
+python -m http.server 8080
+
+# Open the presentation in your browser
+open http://localhost:8080
+```
+
+Navigate with arrow keys. Press `S` for speaker notes. Press `O` for slide overview.
+
+## Validate Your Setup
+
+```bash
+python scripts/validate_slides.py
+```
+
+Exit 0 means all required files are present.
+
+## The Five Stages
+
+| Stage | Topic | Example Dir | Time |
+|-------|-------|-------------|------|
+| 1 | Prompting | [examples/01-prompting](examples/01-prompting/README.md) | 10–15 min |
+| 2 | Specification | [examples/02-specification](examples/02-specification/README.md) | 15–20 min |
+| 3 | Single Agent | [examples/03-single-agent](examples/03-single-agent/README.md) | 20–30 min |
+| 4 | Multi-Agent | [examples/04-multi-agent](examples/04-multi-agent/README.md) | 30–45 min |
+| 5 | Worktrees | [examples/05-worktrees](examples/05-worktrees/README.md) | 30–45 min |
+
+## Prerequisites
+
+- [Claude Code CLI](https://docs.anthropic.com/claude-code) — installed and authenticated
+- Python 3 — for the local server
+- Git >= 2.5 — for Stage 5 worktrees
+- A modern browser (Chrome, Firefox, Safari)
 
 ---
 
-## How It Works
+## About This Tutorial
 
-This starter provides a **multi-agent workflow** where specialized AI agents collaborate on your project:
+This tutorial was built using the same agentic workflow it teaches.
+The `agents/` directory contains the full multi-agent workflow used during development.
+
+### How the Agentic Workflow Works
+
+Specialized AI agents collaborate on the project:
 
 - **Claude Manager** — Orchestrates everything. Runs `/go` and `/bootstrap`.
-- **Product Manager** — Translates your objectives into detailed requirements (REQ documents).
-- **Software Architect** — Designs the system architecture (ARCH documents).
+- **Product Manager** — Translates objectives into REQ documents.
+- **Software Architect** — Designs system architecture (ARCH documents).
 - **Programmer** — Implements features per the REQ + ARCH documents.
 - **QA Agent** — Writes test plans and integration tests.
-- **Tech Lead** — Reviews all sprint output before the sprint closes (mandatory gate).
-- **Project Manager** — Tracks sprint progress, maintains PROJECT_STATUS.md.
+- **Tech Lead** — Reviews all sprint output (mandatory gate).
 
-Agents communicate through structured documents (REQs, ARCHs, handoffs) stored in `agents/`.
-Git history is the audit trail — every agent commit uses a prefix like `[Prog]` or `[Arch]`.
+Agents communicate through structured documents stored in `agents/`.
+Git commit prefixes (`[Prog]`, `[Arch]`, etc.) make the agent trail searchable.
 
 ---
 
