@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md — agentic-workflow-tutorial
 
-**Last Updated**: 2026-04-16 (Sprint 6 closed — TL Approved)
-**Current Sprint**: Maintenance / On-Demand
-**Sprint Goal**: No active sprint — all objectives met
+**Last Updated**: 2026-04-16 (Sprint 7 opened — Presentation Overhaul begins)
+**Current Sprint**: Sprint 7 — Markdown Pipeline + Content Restructure
+**Sprint Goal**: Extract content to slides/*.md, rebuild with Forest Green design, restructure outline per REQ-0005, add stub stages for GitHub Stacks and Security
 
 ---
 
@@ -19,16 +19,41 @@
 
 ---
 
-## No Active Sprint
+## Project Health
 
-The project is feature-complete as of Sprint 6. All P0 and P1 objectives have been met.
+| Area | Status | Notes |
+|------|--------|-------|
+| Requirements | 🟢 Green | REQ-0001–REQ-0005 defined |
+| Architecture | 🟡 Yellow | ARCH-002 needed for markdown pipeline |
+| Implementation | 🟡 Yellow | Sprint 7 overhaul in progress |
+| Tests / Validation | 🟢 Green | validate_slides.py + overflow checker in CI |
+| Documentation | 🟢 Green | REQ-0005 fully specced |
+| CI / Deployment | 🟢 Green | GitHub Actions CI + Pages ready |
+
+---
+
+## Sprint 7 — Markdown Pipeline + Content Restructure
+
+**Sprint Goal**: Establish markdown-first content pipeline; restructure presentation outline per REQ-0005; apply Forest Green design; add stub stages for new content.
+
+| Task | Owner | Status |
+|------|-------|--------|
+| ARCH-002: markdown pipeline architecture | Architect | Pending |
+| Extract index.html → slides/NN-*.md | Programmer | Pending |
+| Rebuild index.html (revealjs plugin, Forest Green) | Programmer | Pending |
+| Expand Legacy Code Reality + add Scrum slide | Programmer | Pending |
+| Move Five Stages + Prerequisites to Getting Started | Programmer | Pending |
+| Add examples/05-stacks/ and examples/06-security/ stubs | Programmer | Pending |
+| Rename examples/05-worktrees/ → examples/07-worktrees/ | Programmer | Pending |
+| Update validate_slides.py | Programmer | Pending |
+| Add placeholder slides for Stages 6 & 7 | Programmer | Pending |
+| QA overflow + notes coverage check | QA Agent | Blocked |
+| Sprint 7 code review | Tech Lead | Blocked |
 
 **Future work (on-demand):**
-- Add PDF export documentation (manual process via `?print-pdf`)
-- Add additional stage diagrams (Stage 3 single-agent)
-- Expand appendix speaker notes with discussion questions
-- Formal color contrast measurement with axe-core
-- Optional: split "Skill Anatomy" slide into two slides (ref QA Fix B)
+- Full content for Stage 6 (GitHub Stacks) — Sprint 8
+- Full content for Stage 7 (Security) — Sprint 9
+- PDF export, Stage 3 diagram, color contrast audit
 
 ---
 

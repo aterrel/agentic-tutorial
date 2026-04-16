@@ -1,6 +1,33 @@
 # agents/todo.md — agentic-workflow-tutorial Task Tracker
 
-## Sprint 6 — Slide Quality Fixes (2026-04-16 → )
+## Sprint 7 — Markdown Pipeline + Content Restructure (2026-04-16 → )
+
+### Software Architect
+- [ ] [Arch] ARCH-002: Markdown-first slide pipeline architecture (new `slides/` structure, index.html generation, new examples/ layout)
+
+### Programmer
+- [ ] [Prog] Extract all current index.html content into `slides/NN-name.md` files per REQ-0005 outline
+- [ ] [Prog] Rebuild index.html using revealjs plugin scaffold (Forest Green palette, pt font sizes)
+- [ ] [Prog] Expand "The Legacy Code Reality" slide content
+- [ ] [Prog] Add "How Teams Solve It Today" (scrum process) slide to Section 0
+- [ ] [Prog] Move "The Five Stages" and "Prerequisites" to new Getting Started section
+- [ ] [Prog] Add `examples/05-stacks/` stub (README.md) for GitHub Stacks stage
+- [ ] [Prog] Add `examples/06-security/` stub (README.md) for Security stage
+- [ ] [Prog] Rename `examples/05-worktrees/` → `examples/07-worktrees/`
+- [ ] [Prog] Update `scripts/validate_slides.py` for new examples/ structure
+- [ ] [Prog] Add placeholder slides for Stage 6 (GitHub Stacks) and Stage 7 (Security) — full content in Sprint 8/9
+
+### QA Agent
+- [ ] [QA] Run overflow check after Programmer completes pipeline rebuild
+- [ ] [QA] Verify all 100% speaker note coverage maintained
+- [ ] [QA] Verify validate_slides.py exits 0
+
+### Tech Lead
+- [!] [Tech-Lead] Sprint 7 code review (blocked — triggers at sprint end)
+
+---
+
+## Completed — Sprint 6 (2026-04-16)
 
 ### Programmer
 - [x] [Prog] Add `<thead>`/`<tbody>` to 5 tables missing them (h=7v1, h=7v2, h=7v4, h=9v3, h=10v3) — all 6 tables now have correct semantic markup
