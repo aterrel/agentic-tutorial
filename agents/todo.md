@@ -12,7 +12,7 @@
 - [x] [Prog] Update CLAUDE.md dev workflow section to document /plan-before-/go process
 
 ### Tech Lead
-- [ ] [Tech-Lead] Sprint 5 code review (all Programmer tasks complete)
+- [x] [Tech-Lead] Sprint 5 code review — Approved (2026-04-16)
 
 ## Future Work (no active sprint)
 - [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
