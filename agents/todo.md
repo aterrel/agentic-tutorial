@@ -4,7 +4,7 @@
 
 ### Programmer
 - [x] [Prog] Add intro slide on key points from Michael Feathers' "Working Effectively with Legacy Code"
-- [ ] [Prog] Add GitHub Actions CI for validate_slides.py (S2-05)
+- [x] [Prog] Add GitHub Actions CI for validate_slides.py (S2-05)
 - [ ] [Prog] Add `assets/img/` diagrams for multi-agent and worktree stages
 
 ### QA Agent
