@@ -1,9 +1,18 @@
 # agents/todo.md — agentic-workflow-tutorial Task Tracker
 
-## Sprint 4 — Publishing + Quality (2026-04-16 → )
+## Maintenance / On-Demand (project feature-complete as of 2026-04-16)
+
+### Future Work (no active sprint)
+- [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
+- [ ] [Prog] Optional: add Stage 3 single-agent architecture diagram
+- [ ] [QA] Formal color contrast audit with axe-core
+- [ ] [Prog] Optional: expand appendix speaker notes with discussion questions
+
+---
+
+## Completed — Sprint 4 (2026-04-16)
 
 ### Programmer
-- [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
 - [x] [Prog] Optional: publish to GitHub Pages
 
 ### QA Agent
