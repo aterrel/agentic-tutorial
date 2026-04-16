@@ -29,12 +29,13 @@
 ### QA Agent
 - [x] [QA] Write test plan for REQ-0001 (presentation navigation and display) → TP-REQ-0001.md
 - [x] [QA] Write test plan for REQ-0002 (example directory completeness) → TP-REQ-0002.md
-- [ ] [QA] Manual browser validation of all slides (requires http.server — user to confirm)
+- [ ] [QA] Manual browser validation of all slides (http.server running — unblocked)
 - [ ] [QA] Follow each examples/NN-*/README.md end-to-end (future session)
 - [x] [QA] Run `python scripts/validate_slides.py` — exit 0 confirmed (21 paths)
+- [x] [Prog] Add Appendix A–D to index.html (Tools, Skills, Harnesses, MCPs) — bf0668d
 
 ### Tech Lead
-- [!] [Tech-Lead] Sprint 1 code review (blocked — triggers at sprint end, after QA sign-off)
+- [ ] [Tech-Lead] Sprint 1 code review (all P0 tasks done — activating now)
 
 ---
 
