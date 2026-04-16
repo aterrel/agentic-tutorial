@@ -4,7 +4,7 @@
 
 ### Programmer
 - [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
-- [ ] [Prog] Optional: publish to GitHub Pages
+- [x] [Prog] Optional: publish to GitHub Pages
 
 ### QA Agent
 - [ ] [QA] Accessibility audit (keyboard navigation, color contrast)
