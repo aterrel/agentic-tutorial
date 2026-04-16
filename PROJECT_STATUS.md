@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md — agentic-workflow-tutorial
 
-**Last Updated**: 2026-04-16 (Sprint 4 closed — project feature-complete)
-**Current Sprint**: Maintenance / On-Demand
-**Sprint Goal**: No active sprint — all objectives met
+**Last Updated**: 2026-04-16 (Sprint 5 opened — content fixes + orientation slides)
+**Current Sprint**: Sprint 5
+**Sprint Goal**: Fix slide 0/2 overflow; add "What Is Claude Code?" orientation slide; add prompt modes slide in Stage 1; document /plan-before-/go workflow
 
 ---
 
@@ -12,28 +12,38 @@
 |------|--------|-------|
 | Requirements | 🟢 Green | REQ-0001 through REQ-0004 all Implemented |
 | Architecture | 🟢 Green | ARCH-001 Approved |
-| Implementation | 🟢 Green | All content committed and TL-approved (Sprints 1–4) |
+| Implementation | 🟡 Yellow | Sprint 5 content tasks in progress |
 | Tests / Validation | 🟢 Green | validate_slides.py + CI + Playwright browser validation + accessibility audit |
 | Documentation | 🟢 Green | README, all stage READMEs, speaker notes, diagrams |
 | CI / Deployment | 🟢 Green | GitHub Actions CI + GitHub Pages deploy workflow ready |
 
 ---
 
-## No Active Sprint
+## Sprint 5 — Content Fixes + Orientation Slides (2026-04-16 → )
 
-The project is feature-complete as of Sprint 4. All P0 and P1 objectives have been met.
+**Sprint Goal**: Fix existing overflow bug; add missing orientation content (what Claude Code is, permission modes)
 
-**Future work (on-demand):**
-- Add PDF export documentation (manual process via `?print-pdf`)
-- Add additional stage diagrams (Stage 3 single-agent)
-- Expand appendix speaker notes
-- Formal color contrast measurement with axe-core
+### Sprint Backlog — Pending
+
+| Task | Owner | Status |
+|------|-------|--------|
+| Fix slide 0/2 overflow ("The Legacy Code Reality") | Programmer | Pending |
+| Add "What Is Claude Code?" slide at h=0 v=3 | Programmer | Pending |
+| Add prompt modes slide in Stage 1 after "Key Techniques" | Programmer | Pending |
+| Update CLAUDE.md dev workflow (/plan before /go) | Programmer | Pending |
+| Sprint 5 code review | Tech Lead | Blocked (awaiting Programmer) |
+
+### Process Change (Sprint 5)
+- /plan is now run before /go at each session start (adopted Sprint 5)
+
+---
 
 ---
 
 ## Sprint History
 
 ### Sprint 4 — Publishing + Quality (2026-04-16)
+
 
 **Verdict**: ✅ TL Approved — sprint closed (third consecutive clean approval)
 

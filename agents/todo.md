@@ -1,8 +1,20 @@
 # agents/todo.md — agentic-workflow-tutorial Task Tracker
 
-## Maintenance / On-Demand (project feature-complete as of 2026-04-16)
+## Sprint 5 — Content Fixes + Orientation Slides (2026-04-16 → )
 
-### Future Work (no active sprint)
+### Claude Manager
+- [x] [Claude-Mgr] Process: run /plan before /go at each session start — adopted this session
+
+### Programmer
+- [ ] [Prog] Fix slide 0/2 ("The Legacy Code Reality") — content overflows the slide, reduce font sizes or trim content to fit
+- [ ] [Prog] Add a "What Is Claude Code?" orientation slide at h=0 v=3 (before Prerequisites) covering: LLM model (Sonnet/Opus/Haiku), CLI harness, built-in tool categories (file ops, search, execution, web, code intelligence), extensibility layer (MCP servers, skills, hooks, subagents). Ref: code.claude.com/docs/en/how-claude-code-works.md
+- [ ] [Prog] Add prompt modes slide in Stage 1 after "Key Techniques" — table of 6 permission modes (Default, Plan, acceptEdits, Auto, bypassPermissions, dontAsk) + headless -p flag. Ref: code.claude.com/docs/en/permission-modes.md
+- [ ] [Prog] Update CLAUDE.md dev workflow section to document /plan-before-/go process
+
+### Tech Lead
+- [!] [Tech-Lead] Sprint 5 code review (blocked — triggers at sprint end)
+
+## Future Work (no active sprint)
 - [ ] [Prog] Optional: export presentation to PDF via reveal.js print mode
 - [ ] [Prog] Optional: add Stage 3 single-agent architecture diagram
 - [ ] [QA] Formal color contrast audit with axe-core
