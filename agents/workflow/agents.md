@@ -111,6 +111,7 @@ This document defines all agent roles for this project.
 - Write unit tests alongside implementation
 - Follow the code standards in CLAUDE.md
 - Run lint and tests before committing
+- **For slide changes**: run the revealjs overflow checker before committing (see below)
 - Create handoffs to QA Agent after implementation
 
 **Primary implementation targets** *(update for your project after bootstrap)*:
@@ -118,11 +119,26 @@ This document defines all agent roles for this project.
 - API endpoints or CLI commands
 - Background workers or jobs
 - Frontend components (if applicable)
+- Slide content (reveal.js HTML)
 
 **Tools**:
 - `agents/workflow/python-standards.md` (or equivalent for your stack)
 - `agents/workflow/git-workflow.md`
 - `agents/templates/handoff-template.md`
+- **revealjs plugin** — use for all slide authoring and editing
+
+**revealjs plugin — Programmer checklist** (run after every slide edit):
+```bash
+# 1. Start the local server if not already running
+python -m http.server 8080 &
+
+# 2. Run overflow checker
+node ~/.claude/plugins/cache/revealjs-skill/revealjs/1.0.0/skills/revealjs/scripts/check-overflow.js index.html
+
+# 3. Run validate_slides.py
+python scripts/validate_slides.py
+```
+Fix any overflow reported before committing. Do not leave overflow for QA to discover.
 
 **Commit prefix**: `[Prog]`
 
@@ -138,17 +154,41 @@ This document defines all agent roles for this project.
 - Verify behavior matches acceptance criteria in REQ documents
 - File bug reports for defects (bug-report-template.md)
 - Validate performance requirements
+- **Content overflow audit** — run the revealjs overflow checker against the full presentation after each sprint that touches slides (mandatory)
 
 **Key test areas** *(update for your project after bootstrap)*:
 - API contract compliance
 - Core business logic correctness
 - Error handling and edge cases
 - Performance benchmarks (if applicable)
+- **Slide content overflow** — all slides must fit within slide boundaries
 
 **Tools**:
 - Test framework appropriate for your stack
 - `agents/templates/test-plan-template.md`
 - `agents/templates/bug-report-template.md`
+- **revealjs plugin** — overflow checker is the primary automated QA tool for slide content
+
+**revealjs plugin — QA overflow check procedure**:
+
+Run after every sprint that modifies `index.html`:
+
+```bash
+# Ensure server is running
+python -m http.server 8080 &
+
+# Run full overflow audit
+node ~/.claude/plugins/cache/revealjs-skill/revealjs/1.0.0/skills/revealjs/scripts/check-overflow.js index.html
+```
+
+Report results in the QA report for the sprint:
+- List any slides with overflow (none is the expected result)
+- Note the total slide count audited
+- If overflow found: file a bug in todo.md with the slide coordinates (h=N, v=N) and assign to Programmer
+
+**Overflow bug severity**:
+- Any overflow is a **Critical** defect — it blocks sprint close until fixed
+- A slide that clips text is unusable in a live presentation
 
 **Commit prefix**: `[QA]`
 
@@ -180,10 +220,22 @@ This document defines all agent roles for this project.
 - API contract consistency
 - Error handling completeness
 - Performance: N+1 queries, unnecessary blocking I/O, memory leaks
+- **Slide overflow** — confirm QA ran the revealjs overflow checker and reported zero overflow
 
 **Tools**:
 - `agents/templates/code-review-template.md`
 - CLAUDE.md (project code standards)
+- **revealjs plugin** — Tech Lead may re-run overflow check independently to verify QA results
+
+**revealjs plugin — Tech Lead overflow verification**:
+
+When reviewing a sprint that modified `index.html`, confirm in the TL review document:
+1. QA overflow audit was run and reported (check QA report for the sprint)
+2. Optionally re-run to independently verify:
+   ```bash
+   node ~/.claude/plugins/cache/revealjs-skill/revealjs/1.0.0/skills/revealjs/scripts/check-overflow.js index.html
+   ```
+3. If overflow is found that QA missed: this is a **Critical** finding — send back to Programmer before approving
 
 **Commit prefix**: `[Tech Lead]`
 
@@ -223,5 +275,27 @@ has issued an Approved or Conditional Approval verdict for the current sprint.**
 | Architecture docs | Software Architect | Tech Lead, Claude Manager |
 | Implementation | Programmer | Tech Lead |
 | Tests | QA Agent | Programmer |
+| **Slide overflow check (pre-commit)** | **Programmer** | — |
+| **Slide overflow audit (post-sprint)** | **QA Agent** | Tech Lead |
 | Session logs | Each agent | — |
 | PROJECT_STATUS.md | Project Manager | Claude Manager |
+
+## revealjs Plugin Reference
+
+The `revealjs-skill` plugin is installed at:
+```
+~/.claude/plugins/cache/revealjs-skill/revealjs/1.0.0/
+```
+
+Key script — overflow checker:
+```bash
+node ~/.claude/plugins/cache/revealjs-skill/revealjs/1.0.0/skills/revealjs/scripts/check-overflow.js index.html
+```
+
+Requires: local HTTP server running (`python -m http.server 8080`) and Playwright installed.
+
+Install Playwright if needed:
+```bash
+npm install --prefix ~/.claude/plugins/cache/revealjs-skill/revealjs/1.0.0
+npx --prefix ~/.claude/plugins/cache/revealjs-skill/revealjs/1.0.0 playwright install chromium
+```
