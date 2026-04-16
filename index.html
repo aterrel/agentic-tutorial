@@ -442,14 +442,8 @@ Agent({
 
   <section>
     <h3>Agent Roles in This Tutorial</h3>
-    <div class="agent-grid">
-      <div class="agent-card">📋 <strong>Prod Mgr</strong><br>Requirements</div>
-      <div class="agent-card">🏛 <strong>Architect</strong><br>Design docs</div>
-      <div class="agent-card">💻 <strong>Programmer</strong><br>Implementation</div>
-      <div class="agent-card">🔬 <strong>QA Agent</strong><br>Test plans</div>
-      <div class="agent-card">👀 <strong>Tech Lead</strong><br>Code review</div>
-    </div>
-    <p class="fragment">Handoffs: REQ → ARCH → code → tests → review</p>
+    <img src="assets/img/multi-agent-architecture.svg" alt="Multi-agent orchestration diagram" style="width:85%;max-height:55vh;object-fit:contain;">
+    <p class="fragment" style="font-size:0.7em;">Handoffs: REQ → ARCH → code → tests → review</p>
     <aside class="notes">
       This tutorial uses five agent roles defined in agents/workflow/agents.md.
       Each agent has a specific job, a specific set of inputs (REQ docs, ARCH docs, code),
@@ -540,32 +534,7 @@ git merge feature/email-service</code></pre>
 
   <section>
     <h3>Architecture: Parallel Execution</h3>
-    <pre class="ascii-diagram"><code>
-  ┌─────────────────────────────────────────────┐
-  │             git repository (shared)          │
-  │                  main branch                 │
-  └──────────────┬───────────────────────────────┘
-                 │  git worktree add
-       ┌─────────┴─────────┐
-       │                   │
-  ┌────▼────┐         ┌────▼────┐
-  │worktree │         │worktree │
-  │feature/a│         │feature/b│
-  └────┬────┘         └────┬────┘
-       │                   │
-  ┌────▼────┐         ┌────▼────┐
-  │ Claude  │         │ Claude  │
-  │ Agent A │         │ Agent B │
-  │(session)│         │(session)│
-  └─────────┘         └─────────┘
-       │  parallel work    │
-       └──────────┬────────┘
-                  │  git merge
-            ┌─────▼─────┐
-            │    main   │
-            │  (merged) │
-            └───────────┘
-    </code></pre>
+    <img src="assets/img/worktree-parallel.svg" alt="Parallel worktree architecture diagram" style="width:88%;max-height:60vh;object-fit:contain;">
     <aside class="notes">
       This diagram shows the key insight: two Claude Code sessions run in two
       worktrees simultaneously. They share the git object store (efficient!) but

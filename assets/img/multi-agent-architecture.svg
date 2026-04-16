@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" font-family="monospace, sans-serif">
+  <rect width="720" height="380" fill="#1c1e26" rx="8"/>
+
+  <!-- Orchestrator -->
+  <rect x="235" y="30" width="250" height="64" rx="8" fill="#005f87" stroke="#7ec8e3" stroke-width="2"/>
+  <text x="360" y="57" fill="#eee8d5" font-size="14" font-weight="bold" text-anchor="middle">Orchestrator</text>
+  <text x="360" y="77" fill="#93a1a1" font-size="12" text-anchor="middle">Claude Manager (/go)</text>
+
+  <!-- Arrows down from orchestrator -->
+  <line x1="175" y1="94" x2="110" y2="150" stroke="#7ec8e3" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="360" y1="94" x2="360" y2="150" stroke="#7ec8e3" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="545" y1="94" x2="610" y2="150" stroke="#7ec8e3" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Sub-agent boxes -->
+  <rect x="30" y="150" width="160" height="60" rx="6" fill="#073642" stroke="#586e75" stroke-width="1.5"/>
+  <text x="110" y="176" fill="#eee8d5" font-size="13" font-weight="bold" text-anchor="middle">Programmer</text>
+  <text x="110" y="196" fill="#93a1a1" font-size="11" text-anchor="middle">implements features</text>
+
+  <rect x="280" y="150" width="160" height="60" rx="6" fill="#073642" stroke="#586e75" stroke-width="1.5"/>
+  <text x="360" y="176" fill="#eee8d5" font-size="13" font-weight="bold" text-anchor="middle">QA Agent</text>
+  <text x="360" y="196" fill="#93a1a1" font-size="11" text-anchor="middle">writes &amp; runs tests</text>
+
+  <rect x="530" y="150" width="160" height="60" rx="6" fill="#073642" stroke="#586e75" stroke-width="1.5"/>
+  <text x="610" y="176" fill="#eee8d5" font-size="13" font-weight="bold" text-anchor="middle">Tech Lead</text>
+  <text x="610" y="196" fill="#93a1a1" font-size="11" text-anchor="middle">reviews &amp; approves</text>
+
+  <!-- Arrows down to outputs -->
+  <line x1="110" y1="210" x2="110" y2="265" stroke="#586e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <line x1="360" y1="210" x2="360" y2="265" stroke="#586e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <line x1="610" y1="210" x2="610" y2="265" stroke="#586e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Output boxes -->
+  <rect x="30" y="265" width="160" height="50" rx="6" fill="#002b36" stroke="#268bd2" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="110" y="287" fill="#839496" font-size="11" text-anchor="middle">Pull request diff</text>
+  <text x="110" y="303" fill="#839496" font-size="11" text-anchor="middle">[Prog] commits</text>
+
+  <rect x="280" y="265" width="160" height="50" rx="6" fill="#002b36" stroke="#268bd2" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="360" y="287" fill="#839496" font-size="11" text-anchor="middle">Test reports</text>
+  <text x="360" y="303" fill="#839496" font-size="11" text-anchor="middle">[QA] commits</text>
+
+  <rect x="530" y="265" width="160" height="50" rx="6" fill="#002b36" stroke="#268bd2" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="610" y="287" fill="#839496" font-size="11" text-anchor="middle">Review verdict</text>
+  <text x="610" y="303" fill="#839496" font-size="11" text-anchor="middle">[Tech Lead] commits</text>
+
+  <!-- Feedback arrow back up -->
+  <path d="M 680 290 Q 730 200 680 62" fill="none" stroke="#2aa198" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr3)"/>
+  <text x="710" y="185" fill="#2aa198" font-size="11" text-anchor="middle" transform="rotate(90,710,185)">handoffs</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7ec8e3"/>
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#586e75"/>
+    </marker>
+    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2aa198"/>
+    </marker>
+  </defs>
+
+  <!-- Legend -->
+  <text x="30" y="345" fill="#657b83" font-size="11">Agents communicate via handoff documents in agents/handoffs/ — not shared memory.</text>
+  <text x="30" y="362" fill="#657b83" font-size="11">Each agent reads structured REQ + ARCH docs, commits with role prefix, then passes control.</text>
+</svg>
