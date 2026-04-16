@@ -10,7 +10,7 @@
 - [ ] [QA] Accessibility audit (keyboard navigation, color contrast)
 
 ### Product Manager
-- [ ] [Prod-Mgr] REQ-0004: Speaker notes quality expansion
+- [x] [Prod-Mgr] REQ-0004: Speaker notes quality expansion
 
 ### Tech Lead
 - [!] [Tech-Lead] Sprint 4 code review (blocked — triggers at sprint end)

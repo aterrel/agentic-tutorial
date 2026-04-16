@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="assets/css/custom.css">
 </head>
 <body>
-<div class="reveal">
+<div class="reveal" aria-label="Agentic Workflow Tutorial presentation">
 <div class="slides">
 
 <!-- ════════════════════════════════════════════════════
@@ -130,6 +130,14 @@
       Stage 1 is where everyone starts. You have a question, a bug, or a task.
       You type it to Claude. You get an answer. It feels like a smart search engine.
       That's fine — but it leaves most of the value on the table.
+
+      What to watch for: notice how specificity dramatically changes the quality of the
+      response. "Fix my code" vs "Fix the null check on line 47 of auth.py" are not
+      the same prompt — they produce very different results.
+
+      Discussion: Ask the audience — how many of you use Claude or ChatGPT daily?
+      How many of you have been frustrated when the answer was too generic?
+      That frustration is Stage 1 hitting its ceiling.
     </aside>
   </section>
 
@@ -181,7 +189,16 @@ cat README.md</code></pre>
       - prompts/02-iterate.md — how to build on the first answer
       - README.md — step-by-step walkthrough
 
+      Example prompt to use verbatim:
+        claude "Look at examples/01-prompting/prompts/01-basic-ask.md and execute it"
+
+      Then iterate with:
+        claude "The answer was good but too verbose — give me just the key points"
+
       Estimated time: 10–15 minutes.
+
+      Tip for presenters: live-demo this one. Type the prompt in front of the audience.
+      The immediacy of getting an answer in 5 seconds makes the biggest impression.
     </aside>
   </section>
 </section>
@@ -200,6 +217,13 @@ cat README.md</code></pre>
       in plain language — and then hand that document to Claude.
 
       This changes Claude from a smart search engine into a contractor who has read your spec.
+
+      What to watch for: when you open a new Claude Code session after writing CLAUDE.md,
+      notice that Claude already knows your stack, your commands, and your conventions
+      without you saying a word. That's the payoff of specification.
+
+      Discussion: Has anyone on the team ever joined a project and felt lost because
+      there was no onboarding doc? CLAUDE.md solves that — for AI and humans alike.
     </aside>
   </section>
 
@@ -293,6 +317,15 @@ cat README.md</code></pre>
       - CLAUDE.md.starter — what a generated CLAUDE.md looks like
       - README.md — step-by-step walkthrough
 
+      Example prompt to use after filling in PROJECT.md:
+        claude "/bootstrap"
+
+      Then verify what was generated:
+        claude "Read CLAUDE.md and summarize what you know about this project"
+
+      What to evaluate: does Claude's summary match what you intended to build?
+      If not, CLAUDE.md needs more specificity — this is the calibration exercise.
+
       Estimated time: 15–20 minutes.
     </aside>
   </section>
@@ -310,6 +343,13 @@ cat README.md</code></pre>
       Stage 3 is where Claude Code becomes a real development partner rather than a
       question-answering tool. You give it a well-defined task, enough context, and
       let it work autonomously — reading files, writing code, running tests.
+
+      What to watch for: resist the urge to intervene. Most people interrupt Claude
+      after the first tool call. Wait. Watch it read the codebase, draft an implementation,
+      run the tests, see them fail, and fix the code. That loop is the magic.
+
+      Discussion: what would it mean for your team if every developer could hand off
+      a well-specified task and come back 20 minutes later to a working PR?
     </aside>
   </section>
 
@@ -379,6 +419,15 @@ cat README.md</code></pre>
       - starter-code/ — minimal code for Claude to build on
       - README.md — what to watch for and how to evaluate the output
 
+      Example prompt to use verbatim:
+        cd examples/03-single-agent && claude "Read task.md and execute it."
+
+      Then when Claude finishes:
+        cd starter-code && python -m pytest -v
+
+      What to evaluate: all 7 tests green? Review the diff with `git diff`.
+      Ask yourself: would you accept this in a PR from a human engineer?
+
       Estimated time: 20–30 minutes (including watching Claude work).
     </aside>
   </section>
@@ -396,6 +445,14 @@ cat README.md</code></pre>
       Stage 4 introduces orchestration: one "manager" agent that breaks work into pieces
       and delegates each piece to a specialized sub-agent. This is the foundation of
       the workflow this tutorial itself uses — what you're watching was built this way.
+
+      What to watch for: notice how each agent has a narrow, well-defined job.
+      The Programmer doesn't review. The QA agent doesn't implement. Specialization
+      prevents the "jack of all trades, master of none" failure mode of single sessions.
+
+      Discussion: think of a project you've worked on recently — which parts could
+      have been parallelized if you had more developers? Those are the candidates
+      for multi-agent orchestration.
     </aside>
   </section>
 
@@ -442,7 +499,7 @@ Agent({
 
   <section>
     <h3>Agent Roles in This Tutorial</h3>
-    <img src="assets/img/multi-agent-architecture.svg" alt="Multi-agent orchestration diagram" style="width:85%;max-height:55vh;object-fit:contain;">
+    <img src="assets/img/multi-agent-architecture.svg" alt="Multi-agent orchestration diagram" role="img" style="width:85%;max-height:55vh;object-fit:contain;">
     <p class="fragment" style="font-size:0.7em;">Handoffs: REQ → ARCH → code → tests → review</p>
     <aside class="notes">
       This tutorial uses five agent roles defined in agents/workflow/agents.md.
@@ -465,6 +522,16 @@ cat README.md</code></pre>
       - CLAUDE.md — defines the orchestration pattern
       - README.md — how to activate each agent role
 
+      Example sequence to use verbatim:
+        cd examples/04-multi-agent
+        claude "You are the Programmer agent. Read CLAUDE.md and implement the feature."
+        # When done, start a new session:
+        claude "You are the QA Reviewer. Read the diff and write a review."
+
+      What to watch for: the reviewer agent has no memory of the programmer's reasoning —
+      it only sees the code. This mimics real code review and often catches issues
+      the programmer overlooked.
+
       Estimated time: 30–45 minutes.
     </aside>
   </section>
@@ -483,6 +550,14 @@ cat README.md</code></pre>
       simultaneously, each on their own git worktree. They can't interfere with each other,
       their changes are isolated, and you merge the results like you would merge PRs from
       two developers working on different features.
+
+      What to watch for: open two terminal windows side by side. Watch both agents
+      working simultaneously. The psychological effect is striking — it feels like
+      managing a team of developers, not using a tool.
+
+      Discussion: what tasks in your current project are truly independent of each other?
+      Features that don't share files are perfect candidates. How much time could you
+      save if those ran in parallel?
     </aside>
   </section>
 
@@ -534,7 +609,7 @@ git merge feature/email-service</code></pre>
 
   <section>
     <h3>Architecture: Parallel Execution</h3>
-    <img src="assets/img/worktree-parallel.svg" alt="Parallel worktree architecture diagram" style="width:88%;max-height:60vh;object-fit:contain;">
+    <img src="assets/img/worktree-parallel.svg" alt="Parallel worktree architecture diagram" role="img" style="width:88%;max-height:60vh;object-fit:contain;">
     <aside class="notes">
       This diagram shows the key insight: two Claude Code sessions run in two
       worktrees simultaneously. They share the git object store (efficient!) but
@@ -557,9 +632,18 @@ cat README.md</code></pre>
       - README.md — step-by-step commands for the entire workflow
       - setup.sh — optional automation for worktree creation
 
-      Estimated time: 30–45 minutes.
+      Example sequence to use verbatim:
+        cd examples/05-worktrees
+        bash setup.sh                    # creates two worktrees
+        # Terminal 1:
+        cd ../agentic-tutorial-feature-a && claude "add a word count function"
+        # Terminal 2 (simultaneously):
+        cd ../agentic-tutorial-feature-b && claude "add a line count function"
 
-      Prerequisite: git >= 2.5 (worktree support). Check with: git --version
+      When both agents finish, merge both branches and compare the two diffs.
+
+      Prerequisite check: git --version (need >= 2.5)
+      Estimated time: 30–45 minutes.
     </aside>
   </section>
 </section>
@@ -581,6 +665,12 @@ cat README.md</code></pre>
       Each stage is a genuine productivity multiplier. You don't have to adopt all five
       at once. Start with Stage 2 (write a CLAUDE.md for your project). That alone
       will pay for the time you spent on this tutorial.
+
+      Discussion: which stage resonated most with you? What's the first thing you'll
+      try on your current project when you get back to your desk?
+
+      Transition: the appendices (A–D) are reference material — tools, skills, harnesses,
+      and MCPs. Navigate to them with the O overview key or press → from here.
     </aside>
   </section>
 
@@ -630,6 +720,9 @@ cat README.md</code></pre>
       This appendix catalogues the tools that professional agentic developers reach for.
       Source: heavychain.org/uses — a curated "uses" page from a production AI engineering shop.
       No tool is mandatory. These are common patterns observed in the wild.
+
+      Discussion: how many of these tools are already in your stack?
+      Which category has the biggest gap between what you use and what's available?
     </aside>
   </section>
 
@@ -735,6 +828,9 @@ cat README.md</code></pre>
       slash command or auto-discoverable by Claude when relevant.
       They follow the open Agent Skills specification at agentskills.io —
       so skills you write for Claude Code also work in Cursor, Codex, and other tools.
+
+      Discussion: what repeated workflow do you perform in Claude Code every week?
+      That repetition is a candidate for a skill — write it once, reuse it everywhere.
     </aside>
   </section>
 
@@ -874,6 +970,9 @@ ls .claude/skills/
       Think of it as the scaffolding around the agents — the project structure,
       workflow definitions, templates, and skills that make multi-agent work
       consistent and repeatable across projects.
+
+      Discussion: if you were onboarding a new Claude Code agent to your team today,
+      what would it need to know to be productive? That list is the seed of your harness.
     </aside>
   </section>
 
@@ -1016,6 +1115,9 @@ agents/
       AI agents to external systems — databases, APIs, file systems, browsers, SaaS tools.
       Think of it as a standardised plug: any AI client that supports MCP can talk
       to any MCP server, regardless of who built either.
+
+      Discussion: what external system does your agent most need access to right now?
+      There's probably an MCP server for it — or the protocol is simple enough to write one.
     </aside>
   </section>
 
